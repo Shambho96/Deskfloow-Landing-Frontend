@@ -4,13 +4,14 @@ import { ValueStrip } from "@/components/marketing/value-strip";
 import { BookingJourney } from "@/components/marketing/booking-journey";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { Comparison } from "@/components/marketing/comparison";
+import { UseCases } from "@/components/marketing/use-cases";
 import { Testimonials } from "@/components/marketing/testimonials";
 import { FinalCta } from "@/components/marketing/final-cta";
 import { Faq } from "@/components/marketing/faq";
 import { coreSeoKeywords, siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "DeskFloow — Best Cloud Hotel PMS, Channel Manager, Booking Engine & WhatsApp Software",
+  title: "DeskFloow —  Intelligent Hotel Operations Platform,Best Cloud Hotel PMS, Channel Manager, Booking Engine & WhatsApp Software",
   description:
     "Run your hotel, resort, homestay or hotel group in one connected cloud PMS. Unify front desk check-ins, 7-day visual tape charts, 2-way OTA sync (Booking.com, MakeMyTrip, Airbnb, Agoda), 0% commission direct bookings, WhatsApp confirmations, housekeeping, GST billing & analytics.",
   keywords: coreSeoKeywords,
@@ -65,6 +66,7 @@ export default function HomePage() {
       <BookingJourney />
       <HowItWorks />
       <Comparison />
+      <UseCases />
       <Testimonials />
       <FinalCta />
       <Faq />

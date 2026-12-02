@@ -173,8 +173,6 @@ async function FeatureDetails({ params }: { params: RouteParams }) {
   const feature = getFeatureBySlug(slug);
   if (!feature) notFound();
 
-  const otherFeatures = featurePages.filter((f) => f.slug !== feature.slug);
-
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -253,41 +251,6 @@ async function FeatureDetails({ params }: { params: RouteParams }) {
                 <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">{a}</p>
               </details>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-line bg-white py-16 sm:py-24">
-        <div className="container-x">
-          <SectionHeading
-            eyebrow="Connected Hospitality Suite"
-            title="Explore more DeskFloow PMS modules"
-            lead="Each module works seamlessly on its own and shares a single live reservation, room, and guest database."
-          />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {otherFeatures.map((item) => {
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={item.slug}
-                  href={`/features/${item.slug}`}
-                  className="group flex flex-col justify-between rounded-2xl border border-brand-200/75 bg-white p-5 shadow-2xs transition hover:-translate-y-1 hover:border-brand-400 hover:shadow-lift"
-                >
-                  <div>
-                    <span className="grid size-10 place-items-center rounded-xl bg-brand-100 text-brand-700 transition group-hover:bg-brand-600 group-hover:text-white">
-                      <Icon className="size-5" aria-hidden />
-                    </span>
-                    <h3 className="mt-4 text-[16px] font-bold tracking-tight text-ink group-hover:text-brand-700">
-                      {item.label}
-                    </h3>
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">{item.shortDesc}</p>
-                  </div>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand-700">
-                    Explore {item.label} <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </Link>
-              );
-            })}
           </div>
         </div>
       </section>

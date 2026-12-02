@@ -16,14 +16,14 @@ const steps = [
 ];
 
 function Mini({ i }: { i: number }) {
-  const base = "rounded-2xl border border-line bg-white p-5 shadow-lift";
+  const base = "rounded-[26px] border border-border bg-card p-5 shadow-md";
   if (i === 0)
     return (
       <div className={base}>
         <p className="mb-3 text-[12px] font-semibold text-muted-foreground">Floor 2 · 4 rooms</p>
         <div className="grid grid-cols-4 gap-2">
           {["201", "202", "203", "204"].map((n, k) => (
-            <motion.div key={n} initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: k * 0.08 }} className="rounded-lg border border-brand-200 bg-brand-50 py-4 text-center text-[13px] font-semibold">{n}</motion.div>
+            <motion.div key={n} initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: k * 0.08 }} className="rounded-xl border border-border bg-secondary py-4 text-center text-[13px] font-semibold text-foreground">{n}</motion.div>
           ))}
         </div>
       </div>
@@ -32,9 +32,9 @@ function Mini({ i }: { i: number }) {
     return (
       <div className={base}>
         {["Direct Website", "Booking.com", "Agoda", "MakeMyTrip"].map((c, k) => (
-          <div key={c} className="flex items-center justify-between border-b border-line py-2.5 text-[13px] last:border-0">
+          <div key={c} className="flex items-center justify-between border-b border-border py-2.5 text-[13px] last:border-0">
             {c}
-            <span className={cn("chip", k === 3 ? "bg-slate-100 text-slate-600" : "bg-gold-100 text-gold-600")}>{k === 3 ? "Setup required" : "Demo simulation"}</span>
+            <span className={cn("chip", k === 3 ? "bg-secondary text-muted-foreground" : "bg-primary/10 text-primary")}>{k === 3 ? "Setup required" : "Demo simulation"}</span>
           </div>
         ))}
       </div>
@@ -43,13 +43,13 @@ function Mini({ i }: { i: number }) {
     return (
       <div className={base}>
         <div className="flex items-center gap-3">
-          <span className="grid size-11 place-items-center rounded-full bg-brand-600 text-[14px] font-semibold text-white">VS</span>
-          <div><p className="text-[14px] font-semibold">Vikram Singh</p><p className="text-[12px] text-muted-foreground">11 stays · Platinum</p></div>
+          <span className="grid size-11 place-items-center rounded-full bg-primary text-[14px] font-semibold text-white">VS</span>
+          <div><p className="text-[14px] font-semibold text-foreground">Vikram Singh</p><p className="text-[12px] text-muted-foreground">11 stays · Platinum</p></div>
         </div>
         <div className="mt-3 space-y-1.5 text-[12.5px]">
-          <p className="rounded-lg bg-brand-50 px-3 py-2">RSV-1043 · Room 104 · Corporate</p>
-          <p className="rounded-lg bg-emerald-50 px-3 py-2">WhatsApp · “Early breakfast please”</p>
-          <p className="rounded-lg bg-gold-100/60 px-3 py-2">ORD-501 · Continental breakfast</p>
+          <p className="rounded-lg bg-secondary px-3 py-2 text-foreground">RSV-1043 · Room 104 · Corporate</p>
+          <p className="rounded-lg bg-emerald-50 px-3 py-2 text-emerald-900">WhatsApp · “Early breakfast please”</p>
+          <p className="rounded-lg bg-primary/10 px-3 py-2 text-primary">ORD-501 · Continental breakfast</p>
         </div>
       </div>
     );
@@ -66,7 +66,7 @@ function Mini({ i }: { i: number }) {
       <p className="text-[12px] font-semibold text-muted-foreground">Occupancy · 7 days</p>
       <div className="mt-3 flex h-28 items-end gap-2">
         {[62, 68, 64, 74, 81, 92, 75].map((v, k) => (
-          <motion.div key={k} initial={{ height: 0 }} animate={{ height: `${v}%` }} transition={{ delay: k * 0.05 }} className={cn("flex-1 rounded-t-md", k === 5 ? "bg-gold-400" : "bg-brand-400")} />
+          <motion.div key={k} initial={{ height: 0 }} animate={{ height: `${v}%` }} transition={{ delay: k * 0.05 }} className={cn("flex-1 rounded-t-md", k === 5 ? "bg-primary" : "bg-[#6A57FF]/45")} />
         ))}
       </div>
     </div>
@@ -82,11 +82,11 @@ function Step({ i, onActive, active }: { i: number; onActive: (i: number) => voi
   const s = steps[i];
   return (
     <li ref={ref} className="relative pb-12 pl-12 sm:pb-16 sm:pl-14 last:pb-0 lg:min-h-[38vh]">
-      <span className={cn("absolute top-0 left-0 grid size-9 sm:size-10 place-items-center rounded-xl border-2 bg-white transition", active ? "border-gold-400 text-gold-600 shadow-glow" : "border-brand-200 text-brand-500")}>
+      <span className={cn("absolute top-0 left-0 grid size-9 sm:size-10 place-items-center rounded-xl border-2 bg-card transition", active ? "border-[#4F38FF] text-primary shadow-[0_6px_18px_-4px_rgba(79,56,255,0.3)]" : "border-border text-muted-foreground")}>
         <s.icon className="size-4 sm:size-4.5" />
       </span>
       <p className="text-[11.5px] sm:text-[12px] font-semibold tracking-widest text-muted-foreground">Step {i + 1}</p>
-      <h3 className={cn("mt-1 text-[18.5px] sm:text-[22px] leading-tight font-semibold tracking-tight transition-colors", active ? "text-ink" : "text-ink/55")}>{s.title}</h3>
+      <h3 className={cn("mt-1 text-[18.5px] sm:text-[22px] leading-tight font-semibold tracking-tight transition-colors", active ? "text-foreground" : "text-muted-foreground")}>{s.title}</h3>
       <p className="mt-2 max-w-md text-[14px] sm:text-[15px] text-muted-foreground">{s.text}</p>
       {/* On small screens the mini UI sits inline with its step */}
       <div className="mt-4 sm:mt-5 lg:hidden"><Mini i={i} /></div>
@@ -102,18 +102,18 @@ export function HowItWorks() {
   const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
   return (
-    <section id="how-it-works" className="scroll-mt-20 bg-gradient-to-b from-brand-50 to-white py-16 sm:py-32">
+    <section id="how-it-works" className="scroll-mt-20 bg-background py-20 sm:py-[100px]">
       <div className="container-x">
         <SectionHeading eyebrow="How DeskFloow works" title="Set up once. Run every day in flow." lead="Five steps from an empty account to a hotel where reservations, rooms and guests stay in sync." />
         <div className="mt-10 sm:mt-16 grid gap-12 lg:grid-cols-2">
           <ol ref={listRef} className="relative min-w-0">
-            <div className="absolute top-2 bottom-2 left-[17px] sm:left-[19px] w-[2px] bg-brand-100" aria-hidden>
-              <motion.div className="h-full w-full origin-top bg-gradient-to-b from-brand-500 to-gold-400" style={{ scaleY }} />
+            <div className="absolute top-2 bottom-2 left-[17px] sm:left-[19px] w-[2px] bg-[#E4E4E7]" aria-hidden>
+              <motion.div className="h-full w-full origin-top bg-gradient-to-b from-[#6A57FF] to-[#4F38FF]" style={{ scaleY }} />
             </div>
             {steps.map((_, i) => <Step key={i} i={i} active={active === i} onActive={setActive} />)}
           </ol>
           <div className="hidden lg:block">
-            <div className="sticky top-32">
+            <div className="sticky top-32 rounded-[32px] bg-secondary p-3">
               <AnimatePresence mode="wait">
                 <motion.div key={active} initial={{ opacity: 0, y: 16, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.4 }}>
                   <Mini i={active} />

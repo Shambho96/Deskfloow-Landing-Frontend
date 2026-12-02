@@ -38,13 +38,13 @@ export function Logo({
       {showWordmark && (
         <span
           className={cn(
-            "font-bold tracking-[-0.03em] flex items-center leading-none",
-            tone === "light" ? "text-white" : "text-ink",
+            "font-bold tracking-[-0.03em] inline-flex items-center leading-none translate-y-[0.5px]",
+            tone === "light" ? "text-white" : "text-foreground",
           )}
-          style={{ fontSize: Math.round(height * 0.6) }}
+          style={{ fontSize: Math.round(height * 0.62) }}
         >
           <span>Desk</span>
-          <span className="bg-gradient-to-r from-brand-600 via-brand-500 to-gold-500 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#4F38FF] to-[#6A57FF] bg-clip-text text-transparent">
             Floow
           </span>
         </span>

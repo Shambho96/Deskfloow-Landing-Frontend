@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Minus, Plus } from "lucide-react";
-import { SectionHeading, Reveal } from "@/components/ui/reveal";
+import { Plus } from "lucide-react";
+import { SectionHeading } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
 
 const faqItems = [
@@ -73,7 +73,7 @@ export function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="relative bg-gradient-to-b from-white via-brand-50/40 to-white py-24 sm:py-32">
+    <section id="faq" className="relative bg-secondary py-20 sm:py-[100px]">
       <div className="container-x">
         <SectionHeading
           align="center"
@@ -82,19 +82,23 @@ export function Faq() {
           lead="Everything you need to know about managing your hotel with DeskFloow."
         />
 
-        <Reveal delay={0.08} className="mx-auto mt-14 max-w-3xl">
-          <div className="divide-y divide-brand-200/70 overflow-hidden rounded-3xl border border-brand-200/80 bg-white shadow-lift ring-1 ring-brand-100/70">
+        <div className="mx-auto mt-14 max-w-[750px]">
+          <div className="space-y-3">
             {faqItems.map((item, idx) => {
               const isOpen = openIndex === idx;
               const buttonId = `faq-question-${idx}`;
               const panelId = `faq-answer-${idx}`;
 
               return (
-                <div
+                <motion.div
                   key={item.question}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ type: "spring", stiffness: 250, damping: 55, mass: 2.9, delay: Math.min(idx * 0.06, 0.4) }}
                   className={cn(
-                    "transition-colors duration-200",
-                    isOpen ? "bg-brand-50/45" : "bg-white hover:bg-brand-50/25",
+                    "overflow-hidden rounded-[30px] border-[1.5px] border-border transition-colors duration-300",
+                    isOpen ? "bg-card shadow-sm" : "bg-card/60 hover:bg-card hover:shadow-xs",
                   )}
                 >
                   <h3>
@@ -104,41 +108,30 @@ export function Faq() {
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       onClick={() => setOpenIndex(isOpen ? null : idx)}
-                      className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500 sm:gap-4 sm:px-7 sm:py-5.5"
+                      className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary sm:px-[30px] sm:py-[24px]"
                     >
-                      <span className="flex items-center gap-2.5 sm:gap-3.5">
-                        <span
-                          className={cn(
-                            "inline-flex size-6 shrink-0 items-center justify-center rounded-full text-[11.5px] font-bold transition-colors",
-                            isOpen
-                              ? "bg-gold-400 text-brand-950"
-                              : "bg-brand-100 text-brand-700",
-                          )}
-                          aria-hidden
-                        >
-                          {idx + 1}
-                        </span>
-                        <span
-                          className={cn(
-                            "text-[15px] font-semibold tracking-tight sm:text-[17px]",
-                            isOpen ? "text-brand-800" : "text-ink",
-                          )}
-                        >
-                          {item.question}
-                        </span>
-                      </span>
-
                       <span
                         className={cn(
-                          "grid size-7 sm:size-8 shrink-0 place-items-center rounded-full border transition-all duration-200",
+                          "text-[16px] font-semibold tracking-tight sm:text-[18px]",
+                          isOpen ? "text-foreground" : "text-secondary-foreground",
+                        )}
+                      >
+                        {item.question}
+                      </span>
+
+                      <motion.span
+                        animate={{ rotate: isOpen ? 45 : 0 }}
+                        transition={{ type: "spring", duration: 0.4, bounce: 0.2 }}
+                        className={cn(
+                          "grid size-8 shrink-0 place-items-center rounded-full transition-colors duration-200",
                           isOpen
-                            ? "border-brand-600 bg-brand-600 text-white shadow-2xs"
-                            : "border-brand-200 bg-white text-brand-700",
+                            ? "bg-primary text-white"
+                            : "bg-secondary text-foreground",
                         )}
                         aria-hidden
                       >
-                        {isOpen ? <Minus className="size-4" /> : <Plus className="size-4" />}
-                      </span>
+                        <Plus className="size-4" />
+                      </motion.span>
                     </button>
                   </h3>
 
@@ -151,20 +144,20 @@ export function Faq() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{ type: "spring", duration: 0.4, bounce: 0.1 }}
                         className="overflow-hidden"
                       >
-                        <div className="px-4 pb-4 pl-12 text-[14px] sm:text-[15px] leading-relaxed text-muted-foreground sm:px-7 sm:pb-6 sm:pl-[66px]">
+                        <div className="px-5 pb-5 text-[15px] sm:text-[16px] leading-[24px] text-secondary-foreground sm:px-[30px] sm:pb-[26px]">
                           {item.answer}
                         </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </div>
+                </motion.div>
               );
             })}
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

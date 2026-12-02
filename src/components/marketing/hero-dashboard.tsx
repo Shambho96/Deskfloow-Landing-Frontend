@@ -144,10 +144,10 @@ export function HeroDashboard() {
               }}
               onClick={() => setOrder((prev) => [...prev.slice(1), prev[0]])}
               className={cn(
-                "cursor-pointer rounded-2xl border bg-white/95 p-4 backdrop-blur-xl transition-shadow select-none sm:p-4.5",
+                "cursor-pointer rounded-[24px] border bg-card/95 p-4 backdrop-blur-xl transition-shadow select-none sm:p-4.5",
                 isMiddle
-                  ? "border-brand-300 shadow-[0_20px_46px_-12px_rgb(53_19_125/0.32)] ring-2 ring-gold-400/55"
-                  : "border-brand-200/85 shadow-[0_14px_32px_-12px_rgb(53_19_125/0.2)] ring-1 ring-white",
+                  ? "border-primary/30 shadow-[0_20px_46px_-12px_rgba(9,9,11,0.18)] ring-2 ring-primary/35"
+                  : "border-border shadow-[0_14px_32px_-12px_rgba(9,9,11,0.12)]",
               )}
             >
               <div className="flex items-center justify-between gap-2.5">
@@ -155,23 +155,23 @@ export function HeroDashboard() {
                   <span
                     className={cn(
                       "grid size-9 shrink-0 place-items-center rounded-xl text-white shadow-2xs",
-                      isMiddle ? "bg-brand-600" : "bg-brand-500",
+                      isMiddle ? "bg-primary" : "bg-foreground text-background",
                     )}
                   >
                     <Icon className="size-4.5" />
                   </span>
                   <div className="min-w-0">
-                    <h3 className="truncate text-[14.5px] font-bold tracking-tight text-ink">
+                    <h3 className="truncate text-[14.5px] font-semibold tracking-tight text-foreground">
                       {card.label}
                     </h3>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-700">
-                      <span className="size-1.5 rounded-full bg-gold-500" aria-hidden />
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary">
+                      <span className="size-1.5 rounded-full bg-primary" aria-hidden />
                       {card.badge}
                     </span>
                   </div>
                 </div>
 
-                <p className="shrink-0 text-[19px] leading-none font-extrabold tracking-tight text-ink">
+                <p className="shrink-0 text-[19px] leading-none font-semibold tracking-tight text-foreground">
                   {card.headline}
                 </p>
               </div>
@@ -180,16 +180,16 @@ export function HeroDashboard() {
                 {card.stats.map((st) => (
                   <div
                     key={st.label}
-                    className="rounded-xl border border-brand-100 bg-brand-50/60 px-2.5 py-2"
+                    className="rounded-xl border border-border bg-secondary px-2.5 py-2"
                   >
                     <p className="truncate text-[10.5px] font-medium text-muted-foreground">{st.label}</p>
                     <p
                       className={cn(
-                        "mt-0.5 truncate text-[12.5px] font-bold",
-                        st.tone === "brand" && "text-brand-700",
-                        st.tone === "gold" && "text-amber-700",
+                        "mt-0.5 truncate text-[12.5px] font-semibold",
+                        st.tone === "brand" && "text-primary",
+                        st.tone === "gold" && "text-secondary-foreground",
                         st.tone === "success" && "text-emerald-700",
-                        (!st.tone || st.tone === "default") && "text-ink",
+                        (!st.tone || st.tone === "default") && "text-foreground",
                       )}
                     >
                       {st.value}

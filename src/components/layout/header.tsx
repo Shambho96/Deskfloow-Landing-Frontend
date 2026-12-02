@@ -2,9 +2,10 @@
 
 import { ButtonLink } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
+import { useTheme } from "@/components/layout/providers";
 import { mainNav, platformNav } from "@/data/nav";
 import { cn } from "@/lib/utils";
-import { ArrowRight, ChevronDown, Menu, MessageSquare, PlayCircle, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, MessageSquare, Moon, PlayCircle, Sun, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -14,8 +15,10 @@ type MenuKey = "features" | null;
 
 export function Header() {
   const pathname = usePathname();
+  const { theme, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState<MenuKey>(null);
+  const [hoveredNav, setHoveredNav] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -60,63 +63,101 @@ export function Header() {
 
   return (
     <>
-      <header
-        className={cn(
-          "sticky top-0 z-50 flex h-[68px] sm:h-[72px] items-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-          scrolled ? "px-2.5 sm:px-6" : "px-0",
-        )}
-      >
-        <div
+      <header className="fixed inset-x-0 top-3.5 z-50 flex justify-center px-3 sm:px-6 pointer-events-none">
+        <motion.div
           ref={navRef}
+          initial={{ opacity: 0, y: -16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: "spring", duration: 0.4, bounce: 0.2 }}
           className={cn(
-            "relative mx-auto flex w-full items-center justify-between gap-2 sm:gap-6 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            scrolled
-              ? "h-[56px] sm:h-[58px] max-w-[1240px] rounded-full border border-brand-200/70 bg-white/90 sm:bg-white/65 px-3.5 sm:px-6 shadow-[0_14px_40px_-10px_rgb(53_19_125/0.16)] ring-1 ring-brand-500/10 backdrop-blur-2xl backdrop-saturate-150"
-              : "h-[68px] sm:h-[72px] max-w-[1440px] rounded-none border border-transparent bg-transparent px-4 sm:px-8",
+            "pointer-events-auto relative flex h-[56px] w-full items-center justify-between gap-3 sm:gap-8 rounded-[28px] bg-[#09090B] p-2 pl-4 text-white shadow-[0_0.8px_0.8px_-0.625px_rgba(38,38,41,0.13),0_2.4px_2.4px_-1.25px_rgba(38,38,41,0.13),0_6.4px_6.4px_-1.875px_rgba(38,38,41,0.13),0_20px_20px_-2.5px_rgba(38,38,41,0.13)] transition-[max-width] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            scrolled ? "max-w-[780px]" : "max-w-[820px]",
           )}
         >
-          <Link href="/" aria-label="DeskFloow home" className="shrink-0 transition-opacity hover:opacity-90">
-            <Logo height={32} className="sm:hidden" priority />
-            <Logo height={35} className="hidden sm:inline-flex" priority />
+          <Link href="/" aria-label="DeskFloow home" className="flex items-center shrink-0 transition-opacity hover:opacity-90">
+            <Logo tone="light" height={32} className="sm:hidden" priority />
+            <Logo tone="light" height={36} className="hidden sm:inline-flex" priority />
           </Link>
 
-          {/* Desktop Primary Navigation */}
-          <nav aria-label="Primary" className="hidden items-center gap-1.5 lg:flex">
-            <div {...hover("features")} className="relative">
+          {/* Desktop Primary Navigation with Landica spring hover pill */}
+          <nav
+            aria-label="Primary"
+            className="hidden items-center gap-1 lg:flex"
+            onMouseLeave={() => setHoveredNav(null)}
+          >
+            <div
+              className="relative"
+              onMouseEnter={() => {
+                clearTimeout(closeTimer.current);
+                setMenu("features");
+                setHoveredNav("features");
+              }}
+              onMouseLeave={hover("features").onMouseLeave}
+            >
               <Link
                 href="/features"
                 aria-expanded={menu === "features"}
                 aria-controls="mega-features"
                 className={cn(
-                  "flex items-center gap-1.5 rounded-full px-4 py-2 text-[14px] font-medium text-foreground/80 transition hover:bg-muted hover:text-foreground",
-                  (menu === "features" || pathname.startsWith("/features")) && "bg-primary/10 text-primary font-semibold",
+                  "relative z-10 flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[14px] font-medium text-white/75 transition-colors duration-200 hover:text-white",
+                  (menu === "features" || pathname.startsWith("/features")) && "text-white font-semibold",
                 )}
               >
+                {(hoveredNav === "features" || menu === "features") && (
+                  <motion.span
+                    layoutId="nav-hover-pill"
+                    transition={{ type: "spring", duration: 0.35, bounce: 0.2 }}
+                    className="absolute inset-0 -z-10 rounded-full bg-white/12"
+                  />
+                )}
                 Features <ChevronDown className={cn("size-3.5 transition-transform duration-200", menu === "features" && "rotate-180")} />
               </Link>
             </div>
 
-            {mainNav.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={cn(
-                  "rounded-full px-4 py-2 text-[14px] font-medium text-foreground/80 transition hover:bg-muted hover:text-foreground",
-                  pathname.startsWith(l.href) && "bg-primary/10 text-primary font-semibold",
-                )}
-              >
-                {l.label}
-              </Link>
-            ))}
+            {mainNav.map((l) => {
+              const active = pathname.startsWith(l.href);
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  onMouseEnter={() => setHoveredNav(l.href)}
+                  className={cn(
+                    "relative z-10 rounded-full px-3.5 py-1.5 text-[14px] font-medium text-white/75 transition-colors duration-200 hover:text-white",
+                    active && "text-white font-semibold",
+                  )}
+                >
+                  {hoveredNav === l.href && (
+                    <motion.span
+                      layoutId="nav-hover-pill"
+                      transition={{ type: "spring", duration: 0.35, bounce: 0.2 }}
+                      className="absolute inset-0 -z-10 rounded-full bg-white/12"
+                    />
+                  )}
+                  {active && hoveredNav !== l.href && (
+                    <span className="absolute inset-0 -z-10 rounded-full bg-white/10" aria-hidden />
+                  )}
+                  {l.label}
+                </Link>
+              );
+            })}
           </nav>
 
-          {/* Right Action Cluster: Book a Demo (Colored) */}
-          <div className="hidden items-center gap-2.5 lg:flex">
+          {/* Right Action Cluster: Theme Toggle + Book a Demo */}
+          <div className="hidden items-center gap-2 lg:flex">
+            <motion.button
+              type="button"
+              onClick={toggleTheme}
+              whileTap={{ scale: 0.9 }}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              className="grid size-10 shrink-0 place-items-center rounded-full bg-[#262629] text-white/85 transition-colors hover:bg-[#3f3f46] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A57FF]"
+            >
+              {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
+            </motion.button>
             <ButtonLink
               href="/book-demo"
-              variant="primary"
+              variant="light"
               size="sm"
-              className="shadow-brand-glow hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/35"
+              className="h-10 px-4 text-[13.5px] font-semibold"
             >
               Book a Demo <ArrowRight className="size-3.5" />
             </ButtonLink>
@@ -124,23 +165,37 @@ export function Header() {
 
           {/* Mobile Navbar Controls */}
           <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden">
+            <motion.button
+              type="button"
+              onClick={toggleTheme}
+              whileTap={{ scale: 0.9 }}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              className="grid size-9 sm:size-10 shrink-0 place-items-center rounded-full bg-[#262629] text-white/85 transition-colors hover:bg-[#3f3f46] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A57FF]"
+            >
+              {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
+            </motion.button>
             <ButtonLink
               href="/book-demo"
-              variant="primary"
+              variant="light"
               size="sm"
-              className="hidden min-[360px]:inline-flex h-8 px-2.5 sm:px-3 text-[12px] sm:text-[12.5px] shadow-brand-glow focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/35"
+              className="hidden min-[360px]:inline-flex h-9 px-3 text-[12.5px] font-semibold"
             >
               Book a Demo
             </ButtonLink>
-            <button
+            <motion.button
               type="button"
-              className="grid size-9 sm:size-10 shrink-0 place-items-center rounded-full border border-brand-200/80 bg-white/90 text-foreground shadow-2xs transition hover:bg-muted active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/25"
+              whileTap={{ scale: 0.92 }}
+              transition={{ type: "spring", stiffness: 400, damping: 30, mass: 0.1 }}
+              className={cn(
+                "grid size-10 shrink-0 place-items-center rounded-full bg-[#262629] transition-colors duration-200 hover:bg-[#3f3f46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A57FF]",
+                mobile ? "text-[#71717A]" : "text-white",
+              )}
               onClick={() => setMobile((prev) => !prev)}
               aria-label={mobile ? "Close menu" : "Open menu"}
               aria-expanded={mobile}
             >
-              {mobile ? <X className="size-5" /> : <Menu className="size-5" />}
-            </button>
+              {mobile ? <X className="size-4.5" /> : <Menu className="size-4.5" />}
+            </motion.button>
           </div>
 
           {/* Mega Menu Dropdown for Features */}
@@ -149,27 +204,27 @@ export function Header() {
               <motion.div
                 id="mega-features"
                 {...hover("features")}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 8 }}
-                transition={{ duration: 0.18, ease: "easeOut" }}
-                className="absolute inset-x-0 top-full hidden lg:block"
+                initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                transition={{ type: "spring", duration: 0.35, bounce: 0.15 }}
+                className="absolute left-1/2 top-full hidden w-[min(1100px,94vw)] -translate-x-1/2 pt-3 lg:block"
               >
-                <div className="container-x pt-2">
-                  <div className="card grid grid-cols-[1fr_300px] overflow-hidden border border-border shadow-2xl bg-card">
+                <div className="w-full">
+                  <div className="grid grid-cols-[1fr_290px] overflow-hidden rounded-[28px] border border-border bg-card text-card-foreground shadow-2xl">
                     <div className="grid grid-cols-3 gap-1.5 p-4">
                       {platformNav.map((n) => (
                         <Link
                           key={n.label}
                           href={n.href}
                           onClick={() => setMenu(null)}
-                          className="group flex gap-3.5 rounded-xl p-3 transition hover:bg-muted"
+                          className="group flex gap-3.5 rounded-2xl p-3 transition hover:bg-secondary"
                         >
-                          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
+                          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
                             <n.icon className="size-4.5" />
                           </span>
                           <span>
-                            <span className="block text-[14px] font-semibold text-foreground">{n.label}</span>
+                            <span className="block text-[14px] font-semibold text-card-foreground">{n.label}</span>
                             <span className="block text-[12.5px] leading-snug text-muted-foreground">{n.description}</span>
                           </span>
                         </Link>
@@ -177,16 +232,15 @@ export function Header() {
                     </div>
                     <Link
                       href="/book-demo"
-                      className="group relative flex flex-col justify-end overflow-hidden bg-gradient-to-br from-brand-900 to-brand-950 p-6 text-white"
+                      className="group relative flex flex-col justify-end overflow-hidden p-6 text-white"
+                      style={{ background: "radial-gradient(100% 100% at 89.1% 14.6%, #4F38FF 0%, #09090B 100%)" }}
                     >
-                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_10%,rgb(153_85_255/0.5),transparent_60%)]" />
-                      <div className="absolute -top-6 right-6 size-28 rounded-full bg-gold-400/30 blur-2xl" />
-                      <PlayCircle className="relative mb-auto size-8 text-gold-300" />
-                      <p className="relative text-[18px] font-bold tracking-tight">Experience DeskFloow</p>
+                      <PlayCircle className="relative mb-auto size-8 text-white/90" />
+                      <p className="relative text-[18px] font-semibold tracking-tight">Experience DeskFloow</p>
                       <p className="relative mt-1 text-[13px] text-white/75 leading-relaxed">
                         Schedule a 1-on-1 personalized walkthrough configured for your property and channel mix.
                       </p>
-                      <span className="relative mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-gold-300">
+                      <span className="relative mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-white">
                         Book a guided demo <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
                       </span>
                     </Link>
@@ -195,7 +249,7 @@ export function Header() {
               </motion.div>
             )}
           </AnimatePresence>
-        </div>
+        </motion.div>
       </header>
 
       {/* Mobile Drawer rendered outside header for reliable full-viewport positioning */}
@@ -203,7 +257,7 @@ export function Header() {
         {mobile && (
           <>
             <motion.div
-              className="fixed inset-0 z-[70] bg-brand-950/60 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-[70] bg-[#09090B]/60 backdrop-blur-sm lg:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -217,16 +271,16 @@ export function Header() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
-              className="fixed top-0 right-0 bottom-0 z-[80] flex h-[100dvh] w-[min(360px,88vw)] flex-col border-l border-brand-200/80 bg-white text-foreground shadow-2xl lg:hidden"
+              className="fixed top-0 right-0 bottom-0 z-[80] flex h-[100dvh] w-[min(360px,88vw)] flex-col border-l border-[#262629] bg-[#09090B] text-white shadow-2xl lg:hidden"
             >
-              <div className="flex h-[66px] shrink-0 items-center justify-between border-b border-border px-4 sm:px-5">
+              <div className="flex h-[66px] shrink-0 items-center justify-between border-b border-white/10 px-4 sm:px-5">
                 <Link href="/" onClick={() => setMobile(false)} aria-label="DeskFloow home">
-                  <Logo height={30} />
+                  <Logo tone="light" height={30} />
                 </Link>
                 <button
                   type="button"
                   onClick={() => setMobile(false)}
-                  className="grid size-9 place-items-center rounded-full border border-border bg-muted/50 text-foreground transition hover:bg-muted"
+                  className="grid size-9 place-items-center rounded-full bg-[#262629] text-white transition hover:bg-[#3f3f46]"
                   aria-label="Close menu"
                 >
                   <X className="size-5" />
@@ -235,7 +289,7 @@ export function Header() {
 
               <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-5 space-y-5">
                 <div>
-                  <p className="mb-2 px-2 text-[11px] font-bold tracking-widest text-muted-foreground">
+                  <p className="mb-2 px-2 text-[11px] font-semibold tracking-widest text-white/50">
                     Pages
                   </p>
                   <div className="grid gap-1">
@@ -253,12 +307,12 @@ export function Header() {
                           className={cn(
                             "flex items-center justify-between rounded-xl px-3 py-2.5 text-[15px] font-semibold transition",
                             active
-                              ? "bg-brand-50 text-brand-700"
-                              : "text-foreground hover:bg-muted",
+                              ? "bg-[#4F38FF]/20 text-white"
+                              : "text-white/80 hover:bg-white/10 hover:text-white",
                           )}
                         >
                           <span>{l.label}</span>
-                          <ArrowRight className={cn("size-4", active ? "text-brand-600" : "text-muted-foreground/50")} />
+                          <ArrowRight className={cn("size-4", active ? "text-[#6A57FF]" : "text-white/40")} />
                         </Link>
                       );
                     })}
@@ -266,7 +320,7 @@ export function Header() {
                 </div>
 
                 <div>
-                  <p className="mb-2 px-2 text-[11px] font-bold tracking-widest text-muted-foreground">
+                  <p className="mb-2 px-2 text-[11px] font-semibold tracking-widest text-white/50">
                     Platform Modules
                   </p>
                   <div className="grid gap-1">
@@ -275,9 +329,9 @@ export function Header() {
                         key={n.label}
                         href={n.href}
                         onClick={() => setMobile(false)}
-                        className="flex items-center gap-3 rounded-xl px-3 py-2 text-[14px] font-medium text-foreground transition hover:bg-muted"
+                        className="flex items-center gap-3 rounded-xl px-3 py-2 text-[14px] font-medium text-white/80 transition hover:bg-white/10 hover:text-white"
                       >
-                        <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-600">
+                        <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[#6A57FF]/20 text-[#8E7EFF]">
                           <n.icon className="size-4" />
                         </span>
                         <span className="truncate">{n.label}</span>
@@ -287,20 +341,20 @@ export function Header() {
                 </div>
               </div>
 
-              <div className="grid shrink-0 gap-2 border-t border-border bg-brand-50/40 p-4 sm:p-5">
+              <div className="grid shrink-0 gap-2 border-t border-white/10 bg-[#18181B] p-4 sm:p-5">
                 <ButtonLink
                   href="/book-demo"
-                  variant="primary"
+                  variant="light"
                   onClick={() => setMobile(false)}
-                  className="w-full shadow-brand-glow focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/35"
+                  className="w-full"
                 >
                   Book a Guided Demo <ArrowRight className="size-4" />
                 </ButtonLink>
                 <ButtonLink
                   href="/contact"
-                  variant="secondary"
+                  variant="primary"
                   onClick={() => setMobile(false)}
-                  className="w-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/25"
+                  className="w-full"
                 >
                   <MessageSquare className="size-4" /> Contact Us
                 </ButtonLink>

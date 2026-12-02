@@ -1,227 +1,198 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
-import { useCallback, useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Star, CheckCircle2, Building2 } from "lucide-react";
 import { SectionHeading } from "@/components/ui/reveal";
-import { cn } from "@/lib/utils";
+import { motion, useAnimationFrame, useMotionValue } from "motion/react";
+import { useRef } from "react";
 
 const reviews = [
   {
     name: "Rajesh Sharma",
-    role: "General Manager",
-    property: "The Heritage Grand Palace · 48 Rooms",
-    location: "Udaipur, Rajasthan",
-    rating: 5,
+    role: "General Manager · The Heritage Grand Palace",
     highlight: "Saved 2.5 hours every evening during peak check-in.",
-    text: "DeskFloow eliminated our evening front-desk chaos completely. The tape chart is lightning fast, and having housekeeping status directly sync with arrivals prevented all check-in delays during our busiest wedding season.",
+    text: "The tape chart is lightning fast, and syncing housekeeping with arrivals prevented every check-in delay.",
   },
   {
     name: "Priya Nair",
-    role: "Owner & Host",
-    property: "Wayanad Mist Villa & Cottages · 12 Units",
-    location: "Wayanad, Kerala",
-    rating: 5,
+    role: "Owner & Host · Wayanad Mist Villa",
     highlight: "Shifted 38% of our bookings to direct in 90 days.",
-    text: "As an independent property owner, paying 18% to 22% OTA commissions was eating our margins. DeskFloow's direct booking engine and automated WhatsApp confirmations shifted 38% of our bookings to direct within 90 days.",
+    text: "DeskFloow's direct booking engine and automated WhatsApp confirmations cut our OTA commission bleed.",
   },
   {
     name: "Vikramaditya Roy",
-    role: "Director of Operations",
-    property: "Royal Orchid Suites & Resort · 65 Rooms",
-    location: "Goa",
-    rating: 5,
+    role: "Director of Ops · Royal Orchid Suites",
     highlight: "Unified front desk, restaurant POS and folios in one.",
-    text: "Managing multi-property operations used to require three separate software tabs and endless spreadsheet reconciliations. With DeskFloow, our front desk, restaurant POS billing, and shift registers are unified on one single screen.",
+    text: "Our front desk, restaurant POS billing, and shift registers now live on one single screen.",
   },
   {
     name: "Dr. Ananya Deshmukh",
-    role: "Boutique Hotelier",
-    property: "The Urban Retreat · 28 Rooms",
-    location: "Bengaluru, Karnataka",
-    rating: 5,
+    role: "Boutique Hotelier · The Urban Retreat",
     highlight: "Guest satisfaction jumped to 4.9/5 on TripAdvisor.",
-    text: "The automated WhatsApp guest messaging is a total game changer. Guests receive their check-in details, digital key, and breakfast QR menu directly on WhatsApp. Our guest satisfaction scores jumped to 4.9/5.",
+    text: "Guests receive check-in details, digital keys, and breakfast QR menus automatically on WhatsApp.",
   },
   {
     name: "Capt. Harshvardhan Patel",
-    role: "Managing Partner",
-    property: "Pineview Heritage Lodge · 22 Rooms",
-    location: "Shimla, Himachal Pradesh",
-    rating: 5,
+    role: "Managing Partner · Pineview Lodge",
     highlight: "Zero double bookings with sub-second OTA sync.",
-    text: "The 2-way OTA channel synchronization is instantaneous. Zero double bookings, seamless rate updates across Booking.com, Airbnb, and MakeMyTrip in under a second. Best hospitality tech decision we have made.",
+    text: "Seamless 2-way rate and inventory updates across Booking.com, Airbnb, and MakeMyTrip.",
   },
 ];
 
-export function Testimonials() {
-  const [order, setOrder] = useState<number[]>(() => reviews.map((_, i) => i));
-  const [hovered, setHovered] = useState(false);
+const bottomRowReviews = [...reviews.slice(2), ...reviews.slice(0, 2)];
 
-  const rotate = useCallback((dir: 1 | -1) => {
-    setOrder((prev) =>
-      dir === 1 ? [...prev.slice(1), prev[0]] : [prev[prev.length - 1], ...prev.slice(0, -1)],
-    );
-  }, []);
+function TestimonialCard({
+  r,
+  hidden,
+}: {
+  r: (typeof reviews)[number];
+  hidden: boolean;
+}) {
+  return (
+    <figure
+      aria-hidden={hidden}
+      className="group flex min-h-[300px] w-[290px] sm:w-[330px] shrink-0 select-none flex-col justify-between rounded-[32px] border border-border bg-card p-[28px] text-card-foreground shadow-2xs transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-[0_20px_44px_-14px_rgba(79,56,255,0.16)]"
+    >
+      <div>
+        <svg
+          viewBox="0 0 32 24"
+          fill="none"
+          className="h-5 w-6 text-primary transition-transform duration-300 group-hover:scale-110"
+          aria-hidden
+        >
+          <path
+            d="M0 24V13.8C0 6.1 4.1 1.4 11.4 0l1.4 4C8.4 5.1 6.4 7.7 6.1 11.4H12V24H0Zm18.8 0V13.8C18.8 6.1 22.9 1.4 30.2 0l1.4 4c-4.4 1.1-6.4 3.7-6.7 7.4h5.9V24H18.8Z"
+            fill="currentColor"
+          />
+        </svg>
 
-  // Continuous, reliable shuffle every 2.8 seconds (resets cleanly on manual interaction, never gets stuck)
-  useEffect(() => {
-    if (hovered) return;
-    const timer = setTimeout(() => {
-      if (!document.hidden) {
-        rotate(1);
-      }
-    }, 2800);
-    return () => clearTimeout(timer);
-  }, [order, hovered, rotate]);
+        <p className="mt-4 text-[17.5px] leading-[24px] font-semibold tracking-[-0.02em] text-card-foreground">
+          {r.highlight}
+        </p>
+        <blockquote className="mt-2.5 text-[14.5px] leading-[21px] text-muted-foreground">
+          {r.text}
+        </blockquote>
+      </div>
 
-  const currentIdx = order[0];
+      <figcaption className="mt-7 flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="truncate text-[15px] font-semibold text-card-foreground">{r.name}</p>
+          <p className="truncate text-[13px] text-muted-foreground">{r.role}</p>
+        </div>
+        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/12 text-[14px] font-semibold text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
+          {r.name
+            .split(" ")
+            .filter((part) => !part.endsWith("."))
+            .slice(0, 2)
+            .map((n) => n[0])
+            .join("")}
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
+function InfiniteRow({
+  items,
+  direction,
+  delay = 0,
+}: {
+  items: typeof reviews;
+  direction: 1 | -1;
+  delay?: number;
+}) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const x = useMotionValue(0);
+  const baseSpeed = direction * 28; // slow infinite drift (px/sec), continues on hover
+  const boostRef = useRef(0);
+  const draggingRef = useRef(false);
+  const lastXRef = useRef(0);
+
+  useAnimationFrame((_, delta) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const halfWidth = track.scrollWidth / 2;
+    if (halfWidth <= 0) return;
+
+    const dt = Math.min(delta, 50) / 1000;
+    const currentVelocity = baseSpeed + boostRef.current;
+    boostRef.current *= Math.pow(0.06, dt); // smooth coast back to baseSpeed
+
+    let next = x.get() + currentVelocity * dt;
+    // Wrap seamlessly within [-halfWidth, 0)
+    if (next <= -halfWidth) next += halfWidth;
+    if (next > 0) next -= halfWidth;
+    x.set(next);
+  });
 
   return (
-    <section className="overflow-hidden bg-muted/30 py-16 sm:py-32 relative" id="reviews">
-      <div className="container-x grid items-center gap-10 lg:gap-12 lg:grid-cols-[1fr_1.25fr]">
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ type: "spring", stiffness: 250, damping: 55, mass: 2.9, delay }}
+      className="overflow-hidden py-1 cursor-grab active:cursor-grabbing"
+      onWheel={(e) => {
+        if (Math.abs(e.deltaX) > 0) {
+          boostRef.current -= e.deltaX * 14;
+        }
+      }}
+      onPointerDown={(e) => {
+        draggingRef.current = true;
+        lastXRef.current = e.clientX;
+      }}
+      onPointerMove={(e) => {
+        if (draggingRef.current) {
+          const dx = e.clientX - lastXRef.current;
+          lastXRef.current = e.clientX;
+          boostRef.current += dx * 28;
+        } else if (e.movementX !== 0) {
+          // Moving mouse left/right while hovering speeds up in that direction
+          boostRef.current += e.movementX * 12;
+        }
+      }}
+      onPointerUp={() => {
+        draggingRef.current = false;
+      }}
+      onPointerLeave={() => {
+        draggingRef.current = false;
+      }}
+    >
+      <motion.div ref={trackRef} style={{ x }} className="flex w-max gap-5 will-change-transform">
+        {[...items, ...items].map((r, i) => (
+          <TestimonialCard key={`${r.name}-${i}`} r={r} hidden={i >= items.length} />
+        ))}
+      </motion.div>
+    </motion.div>
+  );
+}
+
+export function Testimonials() {
+  return (
+    <section className="relative overflow-hidden bg-secondary py-20 sm:py-[100px]" id="reviews">
+      <div className="container-x">
         <SectionHeading
-          className="min-w-0"
+          align="center"
           eyebrow="Trusted by 250+ Hoteliers"
           title="Loved by hotel owners, general managers and front desks."
-          lead="From boutique heritage properties to luxury resorts and serviced villas, see how hospitality teams transform operations with DeskFloow."
-        >
-          {/* Controls & Dots */}
-          <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-4">
-            <div className="flex gap-2">
-              <button
-                type="button"
-                aria-label="Previous review"
-                onClick={() => rotate(-1)}
-                className="rounded-full border border-border bg-card p-3 text-foreground shadow-sm transition hover:bg-muted hover:border-primary/50 active:scale-95"
-              >
-                <ChevronLeft className="size-4.5" />
-              </button>
-              <button
-                type="button"
-                aria-label="Next review"
-                onClick={() => rotate(1)}
-                className="rounded-full border border-border bg-card p-3 text-foreground shadow-sm transition hover:bg-muted hover:border-primary/50 active:scale-95"
-              >
-                <ChevronRight className="size-4.5" />
-              </button>
-            </div>
+          lead="From boutique heritage properties to luxury resorts and serviced villas, see how hospitality teams run in flow with DeskFloow."
+        />
+      </div>
 
-            {/* Dots navigation */}
-            <div className="flex items-center gap-1.5 ml-2" role="tablist" aria-label="Review indicators">
-              {reviews.map((_, i) => (
-                <button
-                  type="button"
-                  key={i}
-                  role="tab"
-                  aria-selected={i === currentIdx}
-                  aria-label={`Jump to review ${i + 1}`}
-                  onClick={() => {
-                    const shift = (i - currentIdx + reviews.length) % reviews.length;
-                    if (shift === 0) return;
-                    setOrder((prev) => [...prev.slice(shift), ...prev.slice(0, shift)]);
-                  }}
-                  className={cn(
-                    "h-2 rounded-full transition-all duration-300",
-                    i === currentIdx ? "w-7 bg-primary" : "w-2 bg-border hover:bg-muted-foreground/50",
-                  )}
-                />
-              ))}
-            </div>
-          </div>
-        </SectionHeading>
-
-        {/* Shuffling Card Stack Container */}
+      {/* Contained Landica-width viewport with soft left & right edge fade */}
+      <div className="relative mx-auto mt-14 max-w-[1220px] overflow-hidden px-4 sm:px-6">
         <div
-          className="relative min-w-0 h-[430px] min-[400px]:h-[395px] sm:h-[360px] [perspective:1200px]"
-          onMouseEnter={() => setHovered(true)}
-          onMouseLeave={() => setHovered(false)}
-        >
-          <AnimatePresence mode="popLayout" initial={false}>
-            {order.slice(0, 3).map((idx, depth) => {
-              const r = reviews[idx];
-              return (
-                <motion.figure
-                  key={r.name}
-                  layout
-                  initial={{ opacity: 0, y: 48, scale: 0.9, rotate: 4 }}
-                  animate={{
-                    opacity: 1 - depth * 0.2,
-                    y: depth * 16,
-                    x: depth * 2,
-                    scale: 1 - depth * 0.045,
-                    rotate: depth === 0 ? 0 : depth % 2 ? 1.6 : -1.6,
-                    zIndex: 10 - depth,
-                  }}
-                  exit={{
-                    opacity: 0,
-                    x: -140,
-                    y: -16,
-                    scale: 0.92,
-                    rotate: -10,
-                  }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 260,
-                    damping: 24,
-                    mass: 0.9,
-                  }}
-                  onClick={() => depth === 0 && rotate(1)}
-                  className={cn(
-                    "absolute inset-x-0 top-0 cursor-pointer rounded-3xl border border-brand-200/80 bg-card p-5 sm:p-8 shadow-xl text-card-foreground backdrop-blur",
-                    depth === 0 && "ring-1 ring-brand-200/60 shadow-[0_22px_50px_-14px_rgb(53_19_125/0.22)]",
-                    depth > 0 && "pointer-events-none select-none shadow-md",
-                  )}
-                  aria-hidden={depth > 0}
-                >
-                  {/* Card Top: Stars rating & Verified Badge */}
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5">
-                      <div className="flex items-center gap-0.5 sm:gap-1" aria-label={`${r.rating} out of 5 stars`}>
-                        {[...Array(r.rating)].map((_, starI) => (
-                          <Star key={starI} className="size-4 sm:size-4.5 fill-amber-400 text-amber-400" />
-                        ))}
-                      </div>
-                      <span className="text-[12.5px] sm:text-[13px] font-bold text-foreground ml-1">5.0</span>
-                    </div>
+          className="pointer-events-none absolute inset-y-0 left-0 z-20 w-16 sm:w-36 bg-gradient-to-r from-secondary via-secondary/85 to-transparent"
+          aria-hidden
+        />
+        <div
+          className="pointer-events-none absolute inset-y-0 right-0 z-20 w-16 sm:w-36 bg-gradient-to-l from-secondary via-secondary/85 to-transparent"
+          aria-hidden
+        />
 
-                    <span className="chip bg-emerald-500/10 text-emerald-600 font-semibold text-[11px] sm:text-[11.5px]">
-                      <CheckCircle2 className="size-3.5" /> Verified Hotelier
-                    </span>
-                  </div>
-
-                  {/* Highlight */}
-                  <p className="mt-3.5 sm:mt-4 text-[14px] sm:text-[14.5px] font-bold text-primary">
-                    “{r.highlight}”
-                  </p>
-
-                  {/* Main Quote */}
-                  <blockquote className="mt-2 text-[14px] sm:text-[15.5px] leading-relaxed text-foreground/90 font-normal">
-                    {r.text}
-                  </blockquote>
-
-                  {/* Card Footer: Reviewer Info */}
-                  <figcaption className="mt-5 sm:mt-6 flex items-center justify-between border-t border-border/70 pt-3.5 sm:pt-4 text-[12.5px] sm:text-[13px]">
-                    <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
-                      <span className="grid size-9 sm:size-10 shrink-0 place-items-center rounded-full bg-primary/10 text-[13px] sm:text-[14px] font-bold text-primary">
-                        {r.name.split(" ").map((n) => n[0]).join("")}
-                      </span>
-                      <div className="min-w-0">
-                        <p className="truncate font-bold text-foreground">{r.name}</p>
-                        <p className="truncate text-[11.5px] sm:text-[12px] text-muted-foreground">
-                          {r.role} · {r.property}
-                        </p>
-                      </div>
-                    </div>
-
-                    <span className="hidden sm:flex shrink-0 items-center gap-1 text-[11.5px] text-muted-foreground">
-                      <Building2 className="size-3.5 text-primary" /> {r.location}
-                    </span>
-                  </figcaption>
-                </motion.figure>
-              );
-            })}
-          </AnimatePresence>
+        <div className="space-y-5">
+          {/* Top row — infinite slow right drift + fast left/right move */}
+          <InfiniteRow items={reviews} direction={1} delay={0.08} />
+          {/* Bottom row — infinite slow left drift + fast left/right move */}
+          <InfiniteRow items={bottomRowReviews} direction={-1} delay={0.2} />
         </div>
       </div>
     </section>
