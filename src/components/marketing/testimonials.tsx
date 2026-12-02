@@ -49,7 +49,7 @@ function TestimonialCard({
   return (
     <figure
       aria-hidden={hidden}
-      className="group flex min-h-[300px] w-[290px] sm:w-[330px] shrink-0 select-none flex-col justify-between rounded-[32px] border border-border bg-card p-[28px] text-card-foreground shadow-2xs transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-[0_20px_44px_-14px_rgba(79,56,255,0.16)]"
+      className="group flex min-h-[260px] sm:min-h-[300px] w-[265px] sm:w-[330px] shrink-0 select-none flex-col justify-between rounded-[26px] sm:rounded-[32px] border border-border bg-card p-5 sm:p-[28px] text-card-foreground shadow-2xs transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-[0_20px_44px_-14px_rgba(79,56,255,0.16)]"
     >
       <div>
         <svg
@@ -129,7 +129,7 @@ function InfiniteRow({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ type: "spring", stiffness: 250, damping: 55, mass: 2.9, delay }}
-      className="overflow-hidden py-1 cursor-grab active:cursor-grabbing"
+      className="touch-pan-y overflow-hidden py-1 cursor-grab active:cursor-grabbing"
       onWheel={(e) => {
         if (Math.abs(e.deltaX) > 0) {
           boostRef.current -= e.deltaX * 14;
@@ -178,13 +178,13 @@ export function Testimonials() {
       </div>
 
       {/* Contained Landica-width viewport with soft left & right edge fade */}
-      <div className="relative mx-auto mt-14 max-w-[1220px] overflow-hidden px-4 sm:px-6">
+      <div className="relative mx-auto mt-10 sm:mt-14 max-w-[1220px] overflow-hidden px-2 sm:px-6">
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 z-20 w-16 sm:w-36 bg-gradient-to-r from-secondary via-secondary/85 to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 z-20 w-6 sm:w-36 bg-gradient-to-r from-secondary via-secondary/85 to-transparent"
           aria-hidden
         />
         <div
-          className="pointer-events-none absolute inset-y-0 right-0 z-20 w-16 sm:w-36 bg-gradient-to-l from-secondary via-secondary/85 to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 z-20 w-6 sm:w-36 bg-gradient-to-l from-secondary via-secondary/85 to-transparent"
           aria-hidden
         />
 

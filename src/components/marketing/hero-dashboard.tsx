@@ -112,7 +112,7 @@ export function HeroDashboard() {
 
   return (
     <div
-      className="relative flex flex-col gap-5 sm:gap-6"
+      className="relative flex flex-col gap-3.5 sm:gap-6"
       aria-label="Live hotel KPI cards"
       role="region"
     >
@@ -126,16 +126,16 @@ export function HeroDashboard() {
             <motion.div
               key={card.id}
               layout
-              initial={{ opacity: 0, y: 60, scale: 0.92 }}
+              initial={{ opacity: 0, y: 60, scale: 0.94 }}
               animate={{
                 opacity: 1,
                 y: 0,
-                scale: isMiddle ? 1.03 : 0.98,
+                scale: 1,
               }}
               exit={{
                 opacity: 0,
                 y: -60,
-                scale: 0.92,
+                scale: 0.94,
               }}
               transition={{
                 layout: { type: "spring", stiffness: 260, damping: 26 },
@@ -144,48 +144,48 @@ export function HeroDashboard() {
               }}
               onClick={() => setOrder((prev) => [...prev.slice(1), prev[0]])}
               className={cn(
-                "cursor-pointer rounded-[24px] border bg-card/95 p-4 backdrop-blur-xl transition-shadow select-none sm:p-4.5",
+                "cursor-pointer rounded-[20px] sm:rounded-[24px] border bg-card/95 p-3.5 backdrop-blur-xl transition-all select-none sm:p-4.5",
                 isMiddle
-                  ? "border-primary/30 shadow-[0_20px_46px_-12px_rgba(9,9,11,0.18)] ring-2 ring-primary/35"
-                  : "border-border shadow-[0_14px_32px_-12px_rgba(9,9,11,0.12)]",
+                  ? "border-primary/30 shadow-[0_20px_46px_-12px_rgba(9,9,11,0.18)] ring-2 ring-primary/35 lg:scale-[1.03]"
+                  : "border-border shadow-[0_14px_32px_-12px_rgba(9,9,11,0.12)] lg:scale-[0.98]",
               )}
             >
-              <div className="flex items-center justify-between gap-2.5">
+              <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-2.5">
                   <span
                     className={cn(
-                      "grid size-9 shrink-0 place-items-center rounded-xl text-white shadow-2xs",
+                      "grid size-8.5 sm:size-9 shrink-0 place-items-center rounded-xl text-white shadow-2xs",
                       isMiddle ? "bg-primary" : "bg-foreground text-background",
                     )}
                   >
-                    <Icon className="size-4.5" />
+                    <Icon className="size-4 sm:size-4.5" />
                   </span>
                   <div className="min-w-0">
-                    <h3 className="truncate text-[14.5px] font-semibold tracking-tight text-foreground">
+                    <h3 className="truncate text-[13.5px] sm:text-[14.5px] font-semibold tracking-tight text-foreground">
                       {card.label}
                     </h3>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary">
+                    <span className="inline-flex items-center gap-1 text-[10.5px] sm:text-[11px] font-semibold text-primary">
                       <span className="size-1.5 rounded-full bg-primary" aria-hidden />
                       {card.badge}
                     </span>
                   </div>
                 </div>
 
-                <p className="shrink-0 text-[19px] leading-none font-semibold tracking-tight text-foreground">
+                <p className="shrink-0 text-[16px] sm:text-[19px] leading-none font-semibold tracking-tight text-foreground">
                   {card.headline}
                 </p>
               </div>
 
-              <div className="mt-3 grid grid-cols-3 gap-2">
+              <div className="mt-2.5 sm:mt-3 grid grid-cols-3 gap-1.5 sm:gap-2">
                 {card.stats.map((st) => (
                   <div
                     key={st.label}
-                    className="rounded-xl border border-border bg-secondary px-2.5 py-2"
+                    className="rounded-xl border border-border bg-secondary px-2 py-1.5 sm:px-2.5 sm:py-2"
                   >
-                    <p className="truncate text-[10.5px] font-medium text-muted-foreground">{st.label}</p>
+                    <p className="truncate text-[10px] sm:text-[10.5px] font-medium text-muted-foreground">{st.label}</p>
                     <p
                       className={cn(
-                        "mt-0.5 truncate text-[12.5px] font-semibold",
+                        "mt-0.5 truncate text-[11.5px] sm:text-[12.5px] font-semibold",
                         st.tone === "brand" && "text-primary",
                         st.tone === "gold" && "text-secondary-foreground",
                         st.tone === "success" && "text-emerald-700",

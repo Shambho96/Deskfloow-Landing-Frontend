@@ -43,7 +43,7 @@ export function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ type: "spring", duration: 0.55, bounce: 0 }}
-          className="relative overflow-hidden rounded-[20px] sm:rounded-[26px] bg-secondary px-6 py-10 sm:px-12 sm:py-[50px]"
+          className="relative overflow-hidden rounded-[20px] sm:rounded-[26px] bg-secondary px-4 py-7 sm:px-12 sm:py-[50px]"
         >
           {/* Exact Landica Glow Left & Glow Right */}
           <div
@@ -94,7 +94,7 @@ export function Footer() {
           transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto max-w-[1100px] px-4 py-12 sm:px-8 sm:py-14"
         >
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-8">
             {cols.map((c) => (
               <div key={c.title}>
                 <p className="inline-flex items-center gap-2 text-[13px] font-semibold tracking-normal text-foreground">

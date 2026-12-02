@@ -70,12 +70,12 @@ export function Header() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: "spring", duration: 0.4, bounce: 0.2 }}
           className={cn(
-            "pointer-events-auto relative flex h-[56px] w-full items-center justify-between gap-3 sm:gap-8 rounded-[28px] bg-[#09090B] p-2 pl-4 text-white shadow-[0_0.8px_0.8px_-0.625px_rgba(38,38,41,0.13),0_2.4px_2.4px_-1.25px_rgba(38,38,41,0.13),0_6.4px_6.4px_-1.875px_rgba(38,38,41,0.13),0_20px_20px_-2.5px_rgba(38,38,41,0.13)] transition-[max-width] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            "pointer-events-auto relative flex h-[54px] sm:h-[56px] w-full items-center justify-between gap-2 sm:gap-8 rounded-[28px] bg-[#09090B] p-1.5 pl-3 sm:p-2 sm:pl-4 text-white shadow-[0_0.8px_0.8px_-0.625px_rgba(38,38,41,0.13),0_2.4px_2.4px_-1.25px_rgba(38,38,41,0.13),0_6.4px_6.4px_-1.875px_rgba(38,38,41,0.13),0_20px_20px_-2.5px_rgba(38,38,41,0.13)] transition-[max-width] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
             scrolled ? "max-w-[780px]" : "max-w-[820px]",
           )}
         >
           <Link href="/" aria-label="DeskFloow home" className="flex items-center shrink-0 transition-opacity hover:opacity-90">
-            <Logo tone="light" height={32} className="sm:hidden" priority />
+            <Logo tone="light" height={28} className="sm:hidden" priority />
             <Logo tone="light" height={36} className="hidden sm:inline-flex" priority />
           </Link>
 
@@ -178,7 +178,7 @@ export function Header() {
               href="/book-demo"
               variant="light"
               size="sm"
-              className="hidden min-[360px]:inline-flex h-9 px-3 text-[12.5px] font-semibold"
+              className="hidden min-[480px]:inline-flex h-9 px-3 text-[12.5px] font-semibold"
             >
               Book a Demo
             </ButtonLink>
@@ -187,7 +187,7 @@ export function Header() {
               whileTap={{ scale: 0.92 }}
               transition={{ type: "spring", stiffness: 400, damping: 30, mass: 0.1 }}
               className={cn(
-                "grid size-10 shrink-0 place-items-center rounded-full bg-[#262629] transition-colors duration-200 hover:bg-[#3f3f46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A57FF]",
+                "grid size-9 sm:size-10 shrink-0 place-items-center rounded-full bg-[#262629] transition-colors duration-200 hover:bg-[#3f3f46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A57FF]",
                 mobile ? "text-[#71717A]" : "text-white",
               )}
               onClick={() => setMobile((prev) => !prev)}
@@ -271,16 +271,16 @@ export function Header() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
-              className="fixed top-0 right-0 bottom-0 z-[80] flex h-[100dvh] w-[min(360px,88vw)] flex-col border-l border-[#262629] bg-[#09090B] text-white shadow-2xl lg:hidden"
+              className="fixed top-0 right-0 bottom-0 z-[80] flex h-[100dvh] w-[min(360px,88vw)] flex-col border-l border-border bg-card text-card-foreground shadow-2xl lg:hidden"
             >
-              <div className="flex h-[66px] shrink-0 items-center justify-between border-b border-white/10 px-4 sm:px-5">
+              <div className="flex h-[66px] shrink-0 items-center justify-between border-b border-border px-4 sm:px-5">
                 <Link href="/" onClick={() => setMobile(false)} aria-label="DeskFloow home">
-                  <Logo tone="light" height={30} />
+                  <Logo height={30} />
                 </Link>
                 <button
                   type="button"
                   onClick={() => setMobile(false)}
-                  className="grid size-9 place-items-center rounded-full bg-[#262629] text-white transition hover:bg-[#3f3f46]"
+                  className="grid size-9 place-items-center rounded-full border border-border bg-secondary text-foreground transition hover:bg-muted"
                   aria-label="Close menu"
                 >
                   <X className="size-5" />
@@ -289,7 +289,7 @@ export function Header() {
 
               <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-5 space-y-5">
                 <div>
-                  <p className="mb-2 px-2 text-[11px] font-semibold tracking-widest text-white/50">
+                  <p className="mb-2 px-2 text-[11px] font-semibold tracking-widest text-muted-foreground">
                     Pages
                   </p>
                   <div className="grid gap-1">
@@ -307,12 +307,12 @@ export function Header() {
                           className={cn(
                             "flex items-center justify-between rounded-xl px-3 py-2.5 text-[15px] font-semibold transition",
                             active
-                              ? "bg-[#4F38FF]/20 text-white"
-                              : "text-white/80 hover:bg-white/10 hover:text-white",
+                              ? "bg-primary/10 text-primary"
+                              : "text-foreground/85 hover:bg-secondary hover:text-foreground",
                           )}
                         >
                           <span>{l.label}</span>
-                          <ArrowRight className={cn("size-4", active ? "text-[#6A57FF]" : "text-white/40")} />
+                          <ArrowRight className={cn("size-4", active ? "text-primary" : "text-muted-foreground/50")} />
                         </Link>
                       );
                     })}
@@ -320,7 +320,7 @@ export function Header() {
                 </div>
 
                 <div>
-                  <p className="mb-2 px-2 text-[11px] font-semibold tracking-widest text-white/50">
+                  <p className="mb-2 px-2 text-[11px] font-semibold tracking-widest text-muted-foreground">
                     Platform Modules
                   </p>
                   <div className="grid gap-1">
@@ -329,9 +329,9 @@ export function Header() {
                         key={n.label}
                         href={n.href}
                         onClick={() => setMobile(false)}
-                        className="flex items-center gap-3 rounded-xl px-3 py-2 text-[14px] font-medium text-white/80 transition hover:bg-white/10 hover:text-white"
+                        className="flex items-center gap-3 rounded-xl px-3 py-2 text-[14px] font-medium text-foreground/85 transition hover:bg-secondary hover:text-foreground"
                       >
-                        <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[#6A57FF]/20 text-[#8E7EFF]">
+                        <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
                           <n.icon className="size-4" />
                         </span>
                         <span className="truncate">{n.label}</span>
@@ -341,10 +341,10 @@ export function Header() {
                 </div>
               </div>
 
-              <div className="grid shrink-0 gap-2 border-t border-white/10 bg-[#18181B] p-4 sm:p-5">
+              <div className="grid shrink-0 gap-2 border-t border-border bg-secondary/60 p-4 sm:p-5">
                 <ButtonLink
                   href="/book-demo"
-                  variant="light"
+                  variant="primary"
                   onClick={() => setMobile(false)}
                   className="w-full"
                 >
@@ -352,7 +352,7 @@ export function Header() {
                 </ButtonLink>
                 <ButtonLink
                   href="/contact"
-                  variant="primary"
+                  variant="secondary"
                   onClick={() => setMobile(false)}
                   className="w-full"
                 >

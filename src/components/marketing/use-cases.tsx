@@ -70,28 +70,28 @@ export function UseCases() {
                 className="group flex flex-col gap-5"
               >
                 {/* Landica-style glowing visual box (560x420 proportion, radius 32px) */}
-                <div className="relative flex h-[280px] sm:h-[400px] items-center justify-center overflow-hidden rounded-[26px] sm:rounded-[32px] bg-secondary transition-transform duration-300 group-hover:-translate-y-1">
+                <div className="relative flex h-[220px] sm:h-[400px] items-center justify-center overflow-hidden rounded-[24px] sm:rounded-[32px] bg-secondary transition-transform duration-300 group-hover:-translate-y-1">
                   {/* Top-left & bottom-right Landica #6A57FF corner glows */}
                   <div
-                    className="pointer-events-none absolute -top-24 -left-24 size-72 rounded-full bg-accent/80 blur-[80px] transition-opacity duration-300 group-hover:opacity-100"
+                    className="pointer-events-none absolute -top-24 -left-24 size-60 sm:size-72 rounded-full bg-accent/80 blur-[70px] sm:blur-[80px] transition-opacity duration-300 group-hover:opacity-100"
                     aria-hidden
                   />
                   <div
-                    className="pointer-events-none absolute -right-24 -bottom-24 size-72 rounded-full bg-accent/80 blur-[80px] transition-opacity duration-300 group-hover:opacity-100"
+                    className="pointer-events-none absolute -right-24 -bottom-24 size-60 sm:size-72 rounded-full bg-accent/80 blur-[70px] sm:blur-[80px] transition-opacity duration-300 group-hover:opacity-100"
                     aria-hidden
                   />
 
                   {/* Subtle background silhouette */}
                   <div
-                    className="pointer-events-none absolute translate-x-14 -translate-y-10 rounded-[28px] sm:rounded-[34px] bg-card/65 p-6 sm:p-8 text-muted-foreground/30 shadow-xs"
+                    className="pointer-events-none absolute translate-x-10 -translate-y-7 sm:translate-x-14 sm:-translate-y-10 rounded-[22px] sm:rounded-[34px] bg-card/65 p-4 sm:p-8 text-muted-foreground/30 shadow-xs"
                     aria-hidden
                   >
-                    <BgIcon className="size-20 sm:size-24 stroke-[1.75]" />
+                    <BgIcon className="size-14 sm:size-24 stroke-[1.75]" />
                   </div>
 
                   {/* Bold foreground dark + Primary icon card */}
-                  <div className="relative z-10 flex size-[120px] sm:size-[152px] -translate-x-5 translate-y-4 items-center justify-center rounded-[28px] sm:rounded-[36px] border border-white/10 bg-[#09090B] shadow-[0_24px_48px_-12px_rgba(9,9,11,0.38)] transition-transform duration-300 group-hover:scale-105">
-                    <Icon className="size-14 sm:size-[72px] text-primary stroke-[2.2]" />
+                  <div className="relative z-10 flex size-[96px] sm:size-[152px] -translate-x-4 translate-y-3 sm:-translate-x-5 sm:translate-y-4 items-center justify-center rounded-[24px] sm:rounded-[36px] border border-white/10 bg-[#09090B] shadow-[0_24px_48px_-12px_rgba(9,9,11,0.38)] transition-transform duration-300 group-hover:scale-105">
+                    <Icon className="size-11 sm:size-[72px] text-primary stroke-[2.2]" />
                   </div>
                 </div>
 

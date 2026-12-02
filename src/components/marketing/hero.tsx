@@ -10,13 +10,13 @@ import { HeroDashboard } from "./hero-dashboard";
 
 export function Hero() {
   return (
-    <section className="bg-background px-2 pt-[88px] pb-2 sm:px-5 sm:pt-[92px] sm:pb-5">
+    <section className="bg-background px-2 pt-[82px] pb-2 sm:px-5 sm:pt-[92px] sm:pb-5">
       <div className="landica-hero-gradient relative w-full overflow-hidden rounded-[24px] sm:rounded-[32px]">
         <div
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_28%_at_50%_0%,rgba(106,87,255,0.34),transparent_72%)]"
           aria-hidden
         />
-        <div className="relative w-full px-3 pt-14 pb-3 sm:px-6 sm:pt-20 sm:pb-6">
+        <div className="relative w-full px-3 pt-9 pb-3 sm:px-6 sm:pt-20 sm:pb-6">
           <div className="mx-auto max-w-4xl text-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}

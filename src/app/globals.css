@@ -244,16 +244,16 @@ img {
 
 @layer components {
   .container-x {
-    @apply mx-auto w-full max-w-[1100px] px-5 sm:px-[30px];
+    @apply mx-auto w-full max-w-[1100px] px-4 sm:px-[30px];
   }
   .eyebrow {
-    @apply inline-flex max-w-full items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-5 py-1.5 text-[13px] sm:text-[14px] font-semibold tracking-normal text-primary;
+    @apply inline-flex max-w-full items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-[11.5px] sm:px-5 sm:py-1.5 sm:text-[14px] font-semibold tracking-normal text-primary;
   }
   .h-display {
-    @apply text-[38px] leading-[1.04] font-semibold tracking-[-0.04em] sm:text-[64px] lg:text-[88px] lg:leading-[1.02];
+    @apply text-[31px] min-[390px]:text-[36px] leading-[1.06] font-semibold tracking-[-0.04em] sm:text-[64px] lg:text-[88px] lg:leading-[1.02];
   }
   .h-section {
-    @apply text-[30px] leading-[1.1] font-semibold tracking-[-0.03em] text-balance sm:text-[52px] sm:leading-[56px];
+    @apply text-[26px] min-[390px]:text-[30px] leading-[1.12] font-semibold tracking-[-0.03em] text-balance sm:text-[52px] sm:leading-[56px];
   }
   .lead {
     @apply text-[16px] leading-[24px] text-muted-foreground text-pretty sm:text-[18px];

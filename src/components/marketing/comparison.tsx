@@ -39,7 +39,7 @@ export function Comparison() {
                 <div className="border-b border-border bg-secondary/60 px-4 py-2.5 text-[13.5px] font-semibold text-foreground">
                   {area}
                 </div>
-                <div className="divide-y divide-border p-3.5 space-y-2.5 text-[13px]">
+                <div className="flex flex-col gap-2.5 divide-y divide-border p-3.5 text-[13px]">
                   <div className="flex items-start gap-2.5 text-muted-foreground pb-2.5">
                     <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-rose-50 text-danger ring-1 ring-rose-200/70">
                       <X className="size-3" strokeWidth={2.75} aria-label="Fragmented limitation" />
@@ -51,7 +51,7 @@ export function Comparison() {
                       <span>{fragmentedText}</span>
                     </div>
                   </div>
-                  <div className="flex items-start gap-2.5 font-medium text-foreground pt-0.5">
+                  <div className="flex items-start gap-2.5 font-medium text-foreground">
                     <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-primary text-white shadow-2xs">
                       <Check className="size-3" strokeWidth={2.75} aria-label="Included in DeskFloow" />
                     </span>

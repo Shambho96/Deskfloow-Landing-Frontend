@@ -93,11 +93,11 @@ export function ValueStrip() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden bg-background py-20 sm:py-[100px]">
+    <section className="relative overflow-hidden bg-background py-14 sm:py-[100px]">
       <div className="container-x grid items-center gap-8 lg:gap-12 lg:grid-cols-[1.1fr_1fr]">
         {/* Left side preserved with clear line height so descenders never clip */}
         <Reveal className="min-w-0">
-          <h2 className="text-[28px] min-[390px]:text-[34px] leading-[1.14] font-semibold tracking-[-0.03em] text-foreground sm:text-[52px] sm:leading-[56px]">
+          <h2 className="text-[25px] min-[390px]:text-[30px] leading-[1.16] font-semibold tracking-[-0.03em] text-foreground sm:text-[52px] sm:leading-[56px]">
             One workspace to
             <br />
             <RotatingWords
