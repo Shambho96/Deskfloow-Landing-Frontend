@@ -63,20 +63,27 @@ export function Header() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-3.5 z-50 flex justify-center px-3 sm:px-6 pointer-events-none">
+      <header
+        className={cn(
+          "fixed inset-x-0 z-50 flex justify-center pointer-events-none transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          scrolled ? "top-0 px-0" : "top-3.5 px-3 sm:px-6",
+        )}
+      >
         <motion.div
           ref={navRef}
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: "spring", duration: 0.4, bounce: 0.2 }}
           className={cn(
-            "pointer-events-auto relative flex h-[54px] sm:h-[56px] w-full items-center justify-between gap-2 sm:gap-4 lg:gap-5 rounded-[28px] bg-[#09090B] p-1.5 pl-3 sm:p-2 sm:pl-4 text-white shadow-[0_0.8px_0.8px_-0.625px_rgba(38,38,41,0.13),0_2.4px_2.4px_-1.25px_rgba(38,38,41,0.13),0_6.4px_6.4px_-1.875px_rgba(38,38,41,0.13),0_20px_20px_-2.5px_rgba(38,38,41,0.13)] transition-[max-width] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            scrolled ? "max-w-[800px]" : "max-w-[860px]",
+            "pointer-events-auto relative flex h-[54px] sm:h-[56px] w-full items-center justify-between gap-2 sm:gap-4 lg:gap-5 border border-border bg-white/95 dark:bg-[#09090B]/95 backdrop-blur-md text-foreground shadow-[0_0.8px_0.8px_-0.625px_rgba(38,38,41,0.13),0_2.4px_2.4px_-1.25px_rgba(38,38,41,0.13),0_6.4px_6.4px_-1.875px_rgba(38,38,41,0.13),0_20px_20px_-2.5px_rgba(38,38,41,0.13)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            scrolled
+              ? "max-w-full rounded-none border-x-0 border-t-0 px-4 sm:px-8"
+              : "max-w-[860px] rounded-[28px] p-1.5 pl-3 sm:p-2 sm:pl-4",
           )}
         >
           <Link href="/" aria-label="DeskFloow home" className="flex items-center shrink-0 transition-opacity hover:opacity-90">
-            <Logo tone="light" height={28} className="sm:hidden" priority />
-            <Logo tone="light" height={36} className="hidden sm:inline-flex" priority />
+            <Logo height={28} className="sm:hidden" priority />
+            <Logo height={36} className="hidden sm:inline-flex" priority />
           </Link>
 
           {/* Desktop Primary Navigation with Landica spring hover pill */}
@@ -99,15 +106,15 @@ export function Header() {
                 aria-expanded={menu === "features"}
                 aria-controls="mega-features"
                 className={cn(
-                  "relative z-10 flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[14px] font-medium text-white/75 transition-colors duration-200 hover:text-white",
-                  (menu === "features" || pathname.startsWith("/features")) && "text-white font-semibold",
+                  "relative z-10 flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[14px] font-medium text-foreground/75 transition-colors duration-200 hover:text-foreground",
+                  (menu === "features" || pathname.startsWith("/features")) && "text-foreground font-semibold",
                 )}
               >
                 {(hoveredNav === "features" || menu === "features") && (
                   <motion.span
                     layoutId="nav-hover-pill"
                     transition={{ type: "spring", duration: 0.35, bounce: 0.2 }}
-                    className="absolute inset-0 -z-10 rounded-full bg-white/12"
+                    className="absolute inset-0 -z-10 rounded-full bg-foreground/10"
                   />
                 )}
                 Features <ChevronDown className={cn("size-3.5 transition-transform duration-200", menu === "features" && "rotate-180")} />
@@ -122,19 +129,19 @@ export function Header() {
                   href={l.href}
                   onMouseEnter={() => setHoveredNav(l.href)}
                   className={cn(
-                    "relative z-10 shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[14px] font-medium text-white/75 transition-colors duration-200 hover:text-white",
-                    active && "text-white font-semibold",
+                    "relative z-10 shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[14px] font-medium text-foreground/75 transition-colors duration-200 hover:text-foreground",
+                    active && "text-foreground font-semibold",
                   )}
                 >
                   {hoveredNav === l.href && (
                     <motion.span
                       layoutId="nav-hover-pill"
                       transition={{ type: "spring", duration: 0.35, bounce: 0.2 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-white/12"
+                      className="absolute inset-0 -z-10 rounded-full bg-foreground/10"
                     />
                   )}
                   {active && hoveredNav !== l.href && (
-                    <span className="absolute inset-0 -z-10 rounded-full bg-white/10" aria-hidden />
+                    <span className="absolute inset-0 -z-10 rounded-full bg-foreground/8" aria-hidden />
                   )}
                   {l.label}
                 </Link>
@@ -149,13 +156,13 @@ export function Header() {
               onClick={toggleTheme}
               whileTap={{ scale: 0.9 }}
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="grid size-10 shrink-0 place-items-center rounded-full bg-[#262629] text-white/85 transition-colors hover:bg-[#3f3f46] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A57FF]"
+              className="grid size-10 shrink-0 place-items-center rounded-full border border-border bg-secondary text-foreground/85 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
             </motion.button>
             <ButtonLink
               href="/book-demo"
-              variant="light"
+              variant="primary"
               size="sm"
               className="h-10 shrink-0 whitespace-nowrap px-4 text-[13.5px] font-semibold"
             >
@@ -170,15 +177,15 @@ export function Header() {
               onClick={toggleTheme}
               whileTap={{ scale: 0.9 }}
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="grid size-9 sm:size-10 shrink-0 place-items-center rounded-full bg-[#262629] text-white/85 transition-colors hover:bg-[#3f3f46] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A57FF]"
+              className="grid size-9 sm:size-10 shrink-0 place-items-center rounded-full border border-border bg-secondary text-foreground/85 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
             </motion.button>
             <ButtonLink
               href="/book-demo"
-              variant="light"
+              variant="primary"
               size="sm"
-              className="hidden min-[480px]:inline-flex h-9 px-3 text-[12.5px] font-semibold"
+              className="hidden min-[480px]:inline-flex h-9 shrink-0 whitespace-nowrap px-3 text-[12.5px] font-semibold"
             >
               Book a Demo
             </ButtonLink>
@@ -187,8 +194,8 @@ export function Header() {
               whileTap={{ scale: 0.92 }}
               transition={{ type: "spring", stiffness: 400, damping: 30, mass: 0.1 }}
               className={cn(
-                "grid size-9 sm:size-10 shrink-0 place-items-center rounded-full bg-[#262629] transition-colors duration-200 hover:bg-[#3f3f46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A57FF]",
-                mobile ? "text-[#71717A]" : "text-white",
+                "grid size-9 sm:size-10 shrink-0 place-items-center rounded-full border border-border bg-secondary transition-colors duration-200 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                mobile ? "text-muted-foreground" : "text-foreground",
               )}
               onClick={() => setMobile((prev) => !prev)}
               aria-label={mobile ? "Close menu" : "Open menu"}
