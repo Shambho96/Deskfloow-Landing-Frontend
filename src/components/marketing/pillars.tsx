@@ -62,9 +62,9 @@ export function Pillar({
             <motion.span
               whileHover={{ scale: 1.04, y: -2 }}
               transition={{ type: "spring", stiffness: 320, damping: 20 }}
-              className="chip bg-brand-100/90 text-brand-700 font-semibold px-3 py-1 shadow-2xs"
+              className="chip bg-primary/10 text-primary font-semibold px-3 py-1 shadow-2xs"
             >
-              <Sparkles className="size-3 text-gold-500" /> Interactive Product Preview
+              <Sparkles className="size-3 text-primary" /> Interactive Product Preview
             </motion.span>
           )}
         </motion.div>
@@ -90,7 +90,7 @@ export function FrontDeskPillar() {
       title="Your entire front desk. One clear picture."
       lead="Know what's happening across arrivals, departures, occupancy, cash, and room readiness without switching between disconnected tools."
     >
-      <div id="analytics" className="scroll-mt-24 overflow-hidden rounded-[22px] sm:rounded-[28px] border border-line bg-brand-50/50 p-2.5 sm:p-5">
+      <div id="analytics" className="scroll-mt-24 overflow-hidden rounded-[22px] sm:rounded-[28px] border border-border bg-secondary/50 p-2.5 sm:p-5">
         <FrontDeskDashboard />
       </div>
     </Pillar>
@@ -104,7 +104,7 @@ export function TapeChartPillar() {
       eyebrow="Visual 7-day tape chart"
       title="See every room. Every reservation. Every day."
       lead="Drag a booking to another room or date, click an empty cell to create one, or open any reservation to reassign it with the keyboard. Overlaps are blocked and nothing is overwritten."
-      className="bg-white"
+      className="bg-background"
     >
       <TapeChart />
     </Pillar>
@@ -190,7 +190,7 @@ export function TourPillar() {
       eyebrow="Guided product tour"
       title="Watch a front-desk task, start to finish."
       lead="Follow the guided workflow — or interact with each step to experience how quickly staff complete check-in and room assignments."
-      className="bg-gradient-to-b from-white to-brand-50/60"
+      className="bg-secondary/30"
       aside={<span />}
     >
       <ProductTour />
@@ -224,7 +224,7 @@ export function HousekeepingPillar() {
       eyebrow="Visual floor plan & housekeeping"
       title="Know the status of every room at a single glance."
       lead="Watch or interact with our guided drag-and-drop floor plan builder & housekeeping workflow — create rooms on the grid, drag guests and attendants into place, and sync room readiness across the front desk."
-      className="bg-white"
+      className="bg-background"
     >
       <FloorPlan />
     </Pillar>
@@ -254,7 +254,7 @@ export function BookingPillar() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.7, ease: smoothEase }}
-      className="scroll-mt-20 py-20 sm:py-28 bg-brand-50/40"
+      className="scroll-mt-20 py-20 sm:py-28 bg-secondary/40"
     >
       <div className="container-x grid items-center gap-12 lg:grid-cols-2">
         <SectionHeading
@@ -298,14 +298,14 @@ export function BookingPillar() {
               sizes="420px"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-brand-950/85 via-transparent" />
-            <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-white/95 p-5 backdrop-blur shadow-md">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent" />
+            <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-card/95 border border-border p-5 backdrop-blur shadow-md">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-[15px] font-bold text-ink">Royal Heritage Suite</p>
+                  <p className="text-[15px] font-bold text-foreground">Royal Heritage Suite</p>
                   <p className="text-[12px] text-muted-foreground">Direct Exclusive Rate · Free Breakfast</p>
                 </div>
-                <p className="text-[17px] font-bold text-brand-700">₹14,500</p>
+                <p className="text-[17px] font-bold text-primary">₹14,500</p>
               </div>
               <div className="mt-4 flex gap-1">
                 {["Select Room", "Guest Details", "Instant Confirmation"].map((s, i) => (
@@ -313,7 +313,7 @@ export function BookingPillar() {
                     key={s}
                     className={cn(
                       "h-1.5 flex-1 rounded-full",
-                      i < 2 ? "bg-brand-600" : "bg-brand-100"
+                      i < 2 ? "bg-primary" : "bg-primary/20"
                     )}
                   />
                 ))}
@@ -336,7 +336,7 @@ export function FoliosPillar() {
       eyebrow="Folios, invoices & shift register"
       title="Every charge on the folio. Every rupee in the drawer."
       lead="Room nights, taxes, dining, laundry and spa charges automatically roll into itemized guest folios. The shift register calculates expected cash, card, and UPI balances at handover with clear variance tracking."
-      className="bg-white"
+      className="bg-background"
     >
       <div className="grid min-w-0 gap-4 lg:grid-cols-[1.3fr_1fr]">
         <div className="card min-w-0 overflow-hidden p-4 sm:p-5"><FolioView reservationId="RSV-1039" /></div>
@@ -367,7 +367,7 @@ export function AnalyticsPillar() {
       title="Real-time occupancy, ADR, RevPAR and channel performance."
       lead="Track daily hotel revenue trends, room category RevPAR, direct vs OTA booking source mix, and live cash-drawer KPIs without exporting spreadsheets."
     >
-      <div className="overflow-hidden rounded-[22px] sm:rounded-[28px] border border-line bg-brand-50/50 p-2.5 sm:p-5 space-y-3 sm:space-y-4">
+      <div className="overflow-hidden rounded-[22px] sm:rounded-[28px] border border-border bg-secondary/50 p-2.5 sm:p-5 space-y-3 sm:space-y-4">
         <KpiCards />
         <div className="grid min-w-0 gap-3 sm:gap-4 lg:grid-cols-[1.6fr_1fr]">
           <RevenueChart />

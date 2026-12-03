@@ -107,7 +107,7 @@ async function FeatureBreadcrumbLeaf({ params }: { params: RouteParams }) {
   return (
     <li className="flex items-center gap-1">
       <ChevronRight className="size-3.5" aria-hidden />
-      <span aria-current="page" className="text-ink">{feature.label}</span>
+      <span aria-current="page" className="font-medium text-foreground">{feature.label}</span>
     </li>
   );
 }
@@ -115,14 +115,14 @@ async function FeatureBreadcrumbLeaf({ params }: { params: RouteParams }) {
 function FeatureHeroSkeleton() {
   return (
     <div aria-hidden className="space-y-4">
-      <div className="h-7 w-52 animate-pulse rounded-full bg-brand-200/60" />
+      <div className="h-7 w-52 animate-pulse rounded-full bg-muted" />
       <div className="space-y-2.5">
-        <div className="h-10 w-full max-w-2xl animate-pulse rounded-2xl bg-brand-200/60 sm:h-14" />
-        <div className="h-10 w-4/5 max-w-xl animate-pulse rounded-2xl bg-brand-200/50 sm:h-14" />
+        <div className="h-10 w-full max-w-2xl animate-pulse rounded-2xl bg-muted sm:h-14" />
+        <div className="h-10 w-4/5 max-w-xl animate-pulse rounded-2xl bg-muted/80 sm:h-14" />
       </div>
       <div className="space-y-2 pt-1">
-        <div className="h-5 w-full max-w-xl animate-pulse rounded-lg bg-brand-200/45" />
-        <div className="h-5 w-3/4 max-w-md animate-pulse rounded-lg bg-brand-200/40" />
+        <div className="h-5 w-full max-w-xl animate-pulse rounded-lg bg-muted/70" />
+        <div className="h-5 w-3/4 max-w-md animate-pulse rounded-lg bg-muted/60" />
       </div>
     </div>
   );
@@ -136,13 +136,13 @@ async function FeatureHeroCopy({ params }: { params: RouteParams }) {
   return (
     <>
       <p className="eyebrow [animation:wr_0.6s_ease_both]">
-        <span className="size-1.5 rounded-full bg-gold-400" />
+        <span className="size-1.5 rounded-full bg-primary" />
         {feature.eyebrow}
       </p>
-      <h1 className="mt-3.5 sm:mt-4 text-[30px] leading-[1.08] font-semibold tracking-[-0.035em] text-balance text-ink sm:text-[58px] [animation:wr_0.8s_0.1s_cubic-bezier(0.22,1,0.36,1)_both]">
+      <h1 className="mt-4 text-[34px] leading-[1.06] font-semibold tracking-[-0.035em] text-balance text-foreground sm:text-[58px] [animation:wr_0.8s_0.1s_cubic-bezier(0.22,1,0.36,1)_both]">
         {feature.heroTitle}
       </h1>
-      <p className="lead mt-4 sm:mt-5 max-w-2xl [animation:wr_0.8s_0.25s_cubic-bezier(0.22,1,0.36,1)_both]">
+      <p className="lead mt-4 sm:mt-5 max-w-2xl text-secondary-foreground/80 [animation:wr_0.8s_0.25s_cubic-bezier(0.22,1,0.36,1)_both]">
         {feature.heroLead}
       </p>
     </>
@@ -151,17 +151,17 @@ async function FeatureHeroCopy({ params }: { params: RouteParams }) {
 
 function FeatureDetailsSkeleton() {
   return (
-    <section aria-hidden className="py-14 sm:py-24">
+    <section aria-hidden className="bg-background py-14 sm:py-24">
       <div className="container-x space-y-8">
         <div className="space-y-3">
-          <div className="h-6 w-44 animate-pulse rounded-full bg-brand-100" />
-          <div className="h-9 w-80 max-w-full animate-pulse rounded-xl bg-brand-100" />
+          <div className="h-6 w-44 animate-pulse rounded-full bg-muted" />
+          <div className="h-9 w-80 max-w-full animate-pulse rounded-xl bg-muted" />
         </div>
-        <div className="h-[460px] w-full animate-pulse rounded-[28px] border border-brand-200/60 bg-brand-50/50" />
+        <div className="h-[460px] w-full animate-pulse rounded-[28px] border border-border bg-secondary/50" />
         <div className="grid gap-5 pt-6 md:grid-cols-3">
-          <div className="h-44 animate-pulse rounded-3xl border border-brand-200/60 bg-brand-50/40" />
-          <div className="h-44 animate-pulse rounded-3xl border border-brand-200/60 bg-brand-50/40" />
-          <div className="h-44 animate-pulse rounded-3xl border border-brand-200/60 bg-brand-50/40" />
+          <div className="h-44 animate-pulse rounded-3xl border border-border bg-card" />
+          <div className="h-44 animate-pulse rounded-3xl border border-border bg-card" />
+          <div className="h-44 animate-pulse rounded-3xl border border-border bg-card" />
         </div>
       </div>
     </section>
@@ -209,7 +209,7 @@ async function FeatureDetails({ params }: { params: RouteParams }) {
     <>
       <FeatureShowcase slug={feature.slug} />
 
-      <section className="border-t border-line bg-white py-16 sm:py-24">
+      <section className="border-t border-border bg-background py-16 sm:py-24">
         <div className="container-x">
           <SectionHeading
             eyebrow={`Why Hoteliers Choose DeskFloow ${feature.label}`}
@@ -221,12 +221,12 @@ async function FeatureDetails({ params }: { params: RouteParams }) {
             {feature.highlights.map((h) => (
               <article
                 key={h.title}
-                className="rounded-3xl border border-brand-200/80 bg-gradient-to-b from-white via-white to-brand-50/45 p-6 shadow-card"
+                className="rounded-3xl border border-border bg-card text-card-foreground p-6 shadow-card"
               >
-                <span className="inline-flex size-9 items-center justify-center rounded-xl bg-brand-100 text-brand-700">
+                <span className="inline-flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
                   <CheckCircle2 className="size-4.5" aria-hidden />
                 </span>
-                <h3 className="mt-4 text-[18px] font-bold tracking-tight text-ink">{h.title}</h3>
+                <h3 className="mt-4 text-[18px] font-bold tracking-tight text-foreground">{h.title}</h3>
                 <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">{h.body}</p>
               </article>
             ))}
@@ -234,17 +234,17 @@ async function FeatureDetails({ params }: { params: RouteParams }) {
         </div>
       </section>
 
-      <section className="border-t border-line bg-brand-50/30 py-16 sm:py-24">
+      <section className="border-t border-border bg-secondary/40 py-16 sm:py-24">
         <div className="container-x">
           <SectionHeading
             align="center"
             eyebrow={`${feature.label} FAQs`}
             title={`Common questions about ${feature.label}`}
           />
-          <div className="mx-auto mt-10 max-w-3xl divide-y divide-line rounded-3xl border border-line bg-white shadow-sm">
+          <div className="mx-auto mt-10 max-w-3xl divide-y divide-border rounded-3xl border border-border bg-card text-card-foreground shadow-sm">
             {feature.faqs.map(([q, a]) => (
               <details key={q} className="group px-6 py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold text-ink">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold text-foreground">
                   {q}
                   <ChevronDown className="size-4 shrink-0 text-muted-foreground transition group-open:rotate-180" />
                 </summary>
@@ -270,42 +270,45 @@ export default function FeatureDetailPage({
 }) {
   return (
     <>
-      <section className="relative -mt-[72px] overflow-hidden pt-[72px]">
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-brand-100 via-brand-50 to-brand-50" />
-        <div className="grid-bg pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_top,black_20%,transparent_70%)]" />
-        <div className="pointer-events-none absolute top-[-160px] left-1/2 -z-10 h-[380px] w-[760px] -translate-x-1/2 rounded-full bg-brand-400/20 blur-[110px]" />
-        <div className="container-x pt-7 pb-10 sm:pt-14 sm:pb-20">
-          <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-1 text-[12.5px] sm:text-[13px] text-muted-foreground">
-              <li><Link href="/" className="hover:text-ink">Home</Link></li>
-              <li className="flex items-center gap-1">
-                <ChevronRight className="size-3.5" aria-hidden />
-                <Link href="/features" className="hover:text-ink">Features</Link>
-              </li>
-              <Suspense
-                fallback={
-                  <li aria-hidden className="flex items-center gap-1">
-                    <ChevronRight className="size-3.5" />
-                    <span className="h-4 w-28 animate-pulse rounded bg-brand-200/60" />
-                  </li>
-                }
-              >
-                <FeatureBreadcrumbLeaf params={params} />
+      <section className="bg-background px-3 pt-[88px] pb-3 sm:px-6 sm:pt-[92px] sm:pb-6">
+        <div className="landica-hero-gradient relative mx-auto max-w-[1440px] overflow-hidden rounded-[24px] sm:rounded-[32px]">
+          <div
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_28%_at_50%_0%,rgba(106,87,255,0.28),transparent_72%)]"
+            aria-hidden
+          />
+          <div className="container-x relative pt-10 pb-12 sm:pt-16 sm:pb-20">
+            <nav aria-label="Breadcrumb">
+              <ol className="flex flex-wrap items-center gap-1 text-[13px] text-muted-foreground">
+                <li><Link href="/" className="hover:text-foreground">Home</Link></li>
+                <li className="flex items-center gap-1">
+                  <ChevronRight className="size-3.5" aria-hidden />
+                  <Link href="/features" className="hover:text-foreground">Features</Link>
+                </li>
+                <Suspense
+                  fallback={
+                    <li aria-hidden className="flex items-center gap-1">
+                      <ChevronRight className="size-3.5" />
+                      <span className="h-4 w-28 animate-pulse rounded bg-muted" />
+                    </li>
+                  }
+                >
+                  <FeatureBreadcrumbLeaf params={params} />
+                </Suspense>
+              </ol>
+            </nav>
+            <div className="mt-5 sm:mt-8 max-w-3xl">
+              <Suspense fallback={<FeatureHeroSkeleton />}>
+                <FeatureHeroCopy params={params} />
               </Suspense>
-            </ol>
-          </nav>
-          <div className="mt-5 sm:mt-8 max-w-3xl">
-            <Suspense fallback={<FeatureHeroSkeleton />}>
-              <FeatureHeroCopy params={params} />
-            </Suspense>
-            <div className="mt-6 sm:mt-8 [animation:wr_0.8s_0.4s_cubic-bezier(0.22,1,0.36,1)_both]">
-              <div className="flex flex-wrap gap-3">
-                <ButtonLink href="/book-demo">
-                  <CalendarCheck className="size-4" /> Book a Guided Demo <ArrowRight className="size-4" />
-                </ButtonLink>
-                <ButtonLink href="/contact" variant="secondary">
-                  <MessageSquare className="size-4" /> Contact Us
-                </ButtonLink>
+              <div className="mt-6 sm:mt-8 [animation:wr_0.8s_0.4s_cubic-bezier(0.22,1,0.36,1)_both]">
+                <div className="flex flex-wrap gap-3">
+                  <ButtonLink href="/book-demo">
+                    <CalendarCheck className="size-4" /> Book a Guided Demo <ArrowRight className="size-4" />
+                  </ButtonLink>
+                  <ButtonLink href="/contact" variant="secondary">
+                    <MessageSquare className="size-4" /> Contact Us
+                  </ButtonLink>
+                </div>
               </div>
             </div>
           </div>

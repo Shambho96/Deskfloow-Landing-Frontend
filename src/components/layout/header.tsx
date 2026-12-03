@@ -70,8 +70,8 @@ export function Header() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: "spring", duration: 0.4, bounce: 0.2 }}
           className={cn(
-            "pointer-events-auto relative flex h-[54px] sm:h-[56px] w-full items-center justify-between gap-2 sm:gap-8 rounded-[28px] bg-[#09090B] p-1.5 pl-3 sm:p-2 sm:pl-4 text-white shadow-[0_0.8px_0.8px_-0.625px_rgba(38,38,41,0.13),0_2.4px_2.4px_-1.25px_rgba(38,38,41,0.13),0_6.4px_6.4px_-1.875px_rgba(38,38,41,0.13),0_20px_20px_-2.5px_rgba(38,38,41,0.13)] transition-[max-width] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            scrolled ? "max-w-[780px]" : "max-w-[820px]",
+            "pointer-events-auto relative flex h-[54px] sm:h-[56px] w-full items-center justify-between gap-2 sm:gap-4 lg:gap-5 rounded-[28px] bg-[#09090B] p-1.5 pl-3 sm:p-2 sm:pl-4 text-white shadow-[0_0.8px_0.8px_-0.625px_rgba(38,38,41,0.13),0_2.4px_2.4px_-1.25px_rgba(38,38,41,0.13),0_6.4px_6.4px_-1.875px_rgba(38,38,41,0.13),0_20px_20px_-2.5px_rgba(38,38,41,0.13)] transition-[max-width] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            scrolled ? "max-w-[800px]" : "max-w-[860px]",
           )}
         >
           <Link href="/" aria-label="DeskFloow home" className="flex items-center shrink-0 transition-opacity hover:opacity-90">
@@ -82,7 +82,7 @@ export function Header() {
           {/* Desktop Primary Navigation with Landica spring hover pill */}
           <nav
             aria-label="Primary"
-            className="hidden items-center gap-1 lg:flex"
+            className="hidden shrink-0 items-center gap-1 lg:flex"
             onMouseLeave={() => setHoveredNav(null)}
           >
             <div
@@ -99,7 +99,7 @@ export function Header() {
                 aria-expanded={menu === "features"}
                 aria-controls="mega-features"
                 className={cn(
-                  "relative z-10 flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[14px] font-medium text-white/75 transition-colors duration-200 hover:text-white",
+                  "relative z-10 flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[14px] font-medium text-white/75 transition-colors duration-200 hover:text-white",
                   (menu === "features" || pathname.startsWith("/features")) && "text-white font-semibold",
                 )}
               >
@@ -122,7 +122,7 @@ export function Header() {
                   href={l.href}
                   onMouseEnter={() => setHoveredNav(l.href)}
                   className={cn(
-                    "relative z-10 rounded-full px-3.5 py-1.5 text-[14px] font-medium text-white/75 transition-colors duration-200 hover:text-white",
+                    "relative z-10 shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[14px] font-medium text-white/75 transition-colors duration-200 hover:text-white",
                     active && "text-white font-semibold",
                   )}
                 >
@@ -143,7 +143,7 @@ export function Header() {
           </nav>
 
           {/* Right Action Cluster: Theme Toggle + Book a Demo */}
-          <div className="hidden items-center gap-2 lg:flex">
+          <div className="hidden shrink-0 items-center gap-2 lg:flex">
             <motion.button
               type="button"
               onClick={toggleTheme}
@@ -157,7 +157,7 @@ export function Header() {
               href="/book-demo"
               variant="light"
               size="sm"
-              className="h-10 px-4 text-[13.5px] font-semibold"
+              className="h-10 shrink-0 whitespace-nowrap px-4 text-[13.5px] font-semibold"
             >
               Book a Demo <ArrowRight className="size-3.5" />
             </ButtonLink>

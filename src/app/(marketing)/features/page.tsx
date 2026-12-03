@@ -58,7 +58,7 @@ export default function FeaturesPage() {
       </PageHero>
 
       {/* Dedicated Feature Pages Directory Grid */}
-      <section className="py-16 sm:py-24 bg-white border-b border-line">
+      <section className="py-16 sm:py-24 bg-background border-b border-border">
         <div className="container-x">
           <SectionHeading
             eyebrow="Dedicated Module Pages"
@@ -74,24 +74,24 @@ export default function FeaturesPage() {
                   key={f.slug}
                   id={f.slug}
                   href={`/features/${f.slug}`}
-                  className="group scroll-mt-24 flex flex-col justify-between rounded-3xl border border-brand-200/80 bg-gradient-to-b from-white via-white to-brand-50/40 p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:border-brand-400 hover:shadow-lift"
+                  className="group scroll-mt-24 flex flex-col justify-between rounded-3xl border border-border bg-card text-card-foreground p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-lift"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-100 text-brand-700 transition duration-300 group-hover:bg-brand-600 group-hover:text-white">
+                      <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary transition duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
                         <Icon className="size-5.5" aria-hidden />
                       </span>
-                      <span className="rounded-full border border-gold-300/70 bg-gold-100/70 px-3 py-1 text-[11px] font-semibold text-brand-950">
+                      <span className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[11px] font-semibold text-primary">
                         Dedicated Page
                       </span>
                     </div>
-                    <h2 className="mt-5 text-[20px] font-bold tracking-tight text-ink group-hover:text-brand-700">
+                    <h2 className="mt-5 text-[20px] font-bold tracking-tight text-foreground group-hover:text-primary">
                       {f.label}
                     </h2>
                     <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{f.shortDesc}</p>
                   </div>
 
-                  <span className="mt-6 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-brand-700">
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-primary">
                     Open {f.label} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                   </span>
                 </Link>
