@@ -171,7 +171,7 @@ export function CommandPalette() {
                               "rounded-full px-2 py-0.5 text-[10.5px] font-medium tracking-wide",
                               isSelected
                                 ? "bg-white/20 text-white"
-                                : "bg-brand-100/70 text-brand-800"
+                                : "bg-primary/10 text-primary"
                             )}
                           >
                             {r.category}
@@ -190,7 +190,7 @@ export function CommandPalette() {
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-line bg-brand-50/50 px-4 py-2.5 text-[11.5px] text-muted-foreground">
+        <div className="flex items-center justify-between border-t border-border bg-secondary/50 px-4 py-2.5 text-[11.5px] text-muted-foreground">
           <span>Navigate with <kbd className="rounded border px-1">↑</kbd> <kbd className="rounded border px-1">↓</kbd></span>
           <span className="flex items-center gap-1">Select <CornerDownLeft className="size-3" /></span>
         </div>

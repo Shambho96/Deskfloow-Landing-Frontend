@@ -24,8 +24,6 @@ import { coreSeoKeywords, siteUrl } from "@/lib/site";
 
 type RouteParams = Promise<{ slug: string }>;
 
-export const instant = false;
-
 export function generateStaticParams() {
   return featurePages.map((f) => ({ slug: f.slug }));
 }

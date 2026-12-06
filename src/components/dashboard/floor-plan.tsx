@@ -242,7 +242,7 @@ export function FloorPlan() {
                 }}
                 className={cn(
                   "flex w-full gap-3 rounded-xl p-3 text-left transition",
-                  i === done ? "bg-white shadow-card ring-1 ring-brand-200" : "hover:bg-brand-50/60",
+                  i === done ? "bg-card shadow-card ring-1 ring-primary/30" : "hover:bg-secondary/60",
                 )}
                 aria-current={i === done ? "step" : undefined}
               >
@@ -250,16 +250,16 @@ export function FloorPlan() {
                   className={cn(
                     "grid size-6 shrink-0 place-items-center rounded-full text-[11px] font-semibold",
                     i < done
-                      ? "bg-brand-600 text-white"
+                      ? "bg-primary text-primary-foreground"
                       : i === done
-                        ? "bg-gold-400 text-brand-950"
-                        : "bg-brand-100 text-brand-700",
+                        ? "bg-primary/20 text-primary ring-1 ring-primary/40"
+                        : "bg-secondary text-muted-foreground",
                   )}
                 >
                   {i < done ? "✓" : i + 1}
                 </span>
                 <span>
-                  <span className="block text-[14px] font-medium text-ink">{s.title}</span>
+                  <span className="block text-[14px] font-medium text-foreground">{s.title}</span>
                   <span className="block text-[12.5px] text-muted-foreground">{s.text}</span>
                 </span>
               </button>
@@ -272,7 +272,7 @@ export function FloorPlan() {
             type="button"
             onClick={() => setPlaying((p) => !p)}
             disabled={finished}
-            className="flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-[13px] font-medium text-white hover:bg-brand-700 disabled:opacity-50"
+            className="flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-[13px] font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50"
           >
             {playing && !finished ? (
               <>
@@ -291,7 +291,7 @@ export function FloorPlan() {
               setPlaying(false);
               setDone((d) => Math.max(0, d - 1));
             }}
-            className="rounded-full border border-line bg-white p-2 hover:bg-brand-50"
+            className="rounded-full border border-border bg-card text-foreground p-2 hover:bg-secondary"
           >
             <ChevronLeft className="size-4" />
           </button>
@@ -303,7 +303,7 @@ export function FloorPlan() {
               setClickKey((k) => k + 1);
               setDone((d) => Math.min(steps.length, d + 1));
             }}
-            className="rounded-full border border-line bg-white p-2 hover:bg-brand-50"
+            className="rounded-full border border-border bg-card text-foreground p-2 hover:bg-secondary"
           >
             <ChevronRight className="size-4" />
           </button>
@@ -314,7 +314,7 @@ export function FloorPlan() {
               setDone(0);
               setPlaying(true);
             }}
-            className="flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-2 text-[13px] hover:bg-brand-50"
+            className="flex items-center gap-1.5 rounded-full border border-border bg-card text-foreground px-3 py-2 text-[13px] hover:bg-secondary"
           >
             <RotateCcw className="size-3.5" /> Restart
           </button>
@@ -350,8 +350,8 @@ export function FloorPlan() {
         </div>
 
         {/* Draggable Creation & Housekeeping Palette */}
-        <div className="mb-4 rounded-xl border border-brand-200/80 bg-brand-50/50 p-2.5">
-          <p className="mb-2 text-[11px] font-bold tracking-wider text-brand-700">
+        <div className="mb-4 rounded-xl border border-border bg-secondary/50 p-2.5">
+          <p className="mb-2 text-[11px] font-bold tracking-wider text-primary">
             Drag &amp; Drop Builder Palette (or click to apply)
           </p>
           <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-2 sm:grid-cols-4">
@@ -362,15 +362,15 @@ export function FloorPlan() {
               data-fp-source="create"
               onClick={() => act("create")}
               className={cn(
-                "flex items-center gap-2 rounded-xl border bg-white px-3 py-2 text-left text-[12px] font-semibold shadow-2xs transition",
+                "flex items-center gap-2 rounded-xl border bg-card px-3 py-2 text-left text-[12px] font-semibold shadow-2xs transition",
                 room205Created
-                  ? "border-emerald-300 bg-emerald-50/60 text-emerald-800"
-                  : "border-brand-200 text-ink hover:border-brand-400",
-                isTarget("create") && "ring-2 ring-gold-400",
+                  ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                  : "border-border text-foreground hover:border-primary/50",
+                isTarget("create") && "ring-2 ring-primary",
               )}
             >
               <GripVertical className="size-3.5 shrink-0 text-muted-foreground" />
-              <PlusSquare className="size-4 shrink-0 text-brand-600" />
+              <PlusSquare className="size-4 shrink-0 text-primary" />
               <span className="truncate">{room205Created ? "Room 205 Created ✓" : "+ Room 205 · Suite"}</span>
             </button>
 
@@ -381,15 +381,15 @@ export function FloorPlan() {
               data-fp-source="guest"
               onClick={() => act("guest")}
               className={cn(
-                "flex items-center gap-2 rounded-xl border bg-white px-3 py-2 text-left text-[12px] font-semibold shadow-2xs transition",
+                "flex items-center gap-2 rounded-xl border bg-card px-3 py-2 text-left text-[12px] font-semibold shadow-2xs transition",
                 guestAssigned203
-                  ? "border-emerald-300 bg-emerald-50/60 text-emerald-800"
-                  : "border-brand-200 text-ink hover:border-brand-400",
-                isTarget("guest") && "ring-2 ring-gold-400",
+                  ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                  : "border-border text-foreground hover:border-primary/50",
+                isTarget("guest") && "ring-2 ring-primary",
               )}
             >
               <GripVertical className="size-3.5 shrink-0 text-muted-foreground" />
-              <UserRound className="size-4 shrink-0 text-brand-600" />
+              <UserRound className="size-4 shrink-0 text-primary" />
               <span className="truncate">{guestAssigned203 ? "Meera Assigned ✓" : "VIP: Meera Joshi"}</span>
             </button>
 
@@ -400,15 +400,15 @@ export function FloorPlan() {
               data-fp-source="staff"
               onClick={() => act("staff")}
               className={cn(
-                "flex items-center gap-2 rounded-xl border bg-white px-3 py-2 text-left text-[12px] font-semibold shadow-2xs transition",
+                "flex items-center gap-2 rounded-xl border bg-card px-3 py-2 text-left text-[12px] font-semibold shadow-2xs transition",
                 staffAssigned103
-                  ? "border-emerald-300 bg-emerald-50/60 text-emerald-800"
-                  : "border-brand-200 text-ink hover:border-brand-400",
-                isTarget("staff") && "ring-2 ring-gold-400",
+                  ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                  : "border-border text-foreground hover:border-primary/50",
+                isTarget("staff") && "ring-2 ring-primary",
               )}
             >
               <GripVertical className="size-3.5 shrink-0 text-muted-foreground" />
-              <Sparkles className="size-4 shrink-0 text-amber-600" />
+              <Sparkles className="size-4 shrink-0 text-amber-500" />
               <span className="truncate">{staffAssigned103 ? "Priya S. Assigned ✓" : "Staff: Priya S."}</span>
             </button>
 
@@ -419,15 +419,15 @@ export function FloorPlan() {
               data-fp-source="clean"
               onClick={() => act("clean")}
               className={cn(
-                "flex items-center gap-2 rounded-xl border bg-white px-3 py-2 text-left text-[12px] font-semibold shadow-2xs transition",
+                "flex items-center gap-2 rounded-xl border bg-card px-3 py-2 text-left text-[12px] font-semibold shadow-2xs transition",
                 room204Clean
-                  ? "border-emerald-300 bg-emerald-50/60 text-emerald-800"
-                  : "border-brand-200 text-ink hover:border-brand-400",
-                isTarget("clean") && "ring-2 ring-gold-400",
+                  ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                  : "border-border text-foreground hover:border-primary/50",
+                isTarget("clean") && "ring-2 ring-primary",
               )}
             >
               <GripVertical className="size-3.5 shrink-0 text-muted-foreground" />
-              <CheckCircle2 className="size-4 shrink-0 text-emerald-600" />
+              <CheckCircle2 className="size-4 shrink-0 text-emerald-500" />
               <span className="truncate">{room204Clean ? "204 Marked Clean ✓" : "Badge: Clean & Ready"}</span>
             </button>
           </div>
@@ -529,11 +529,11 @@ export function FloorPlan() {
                         className={cn(
                           "flex min-h-[86px] flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed p-2 text-center transition",
                           isTarget("create")
-                            ? "border-gold-400 bg-gold-50/50 text-brand-800 ring-2 ring-gold-400/50"
-                            : "border-brand-300/80 bg-brand-50/30 text-muted-foreground hover:border-brand-500",
+                            ? "border-primary bg-primary/10 text-primary ring-2 ring-primary/50"
+                            : "border-border bg-secondary/40 text-muted-foreground hover:border-primary/50",
                         )}
                       >
-                        <PlusSquare className="size-4 text-brand-600" />
+                        <PlusSquare className="size-4 text-primary" />
                         <span className="text-[11px] font-semibold">Drop to Create</span>
                         <span className="text-[10px]">Room 205 · Suite</span>
                       </button>
@@ -571,7 +571,7 @@ export function FloorPlan() {
                     {selectedRoom.occupant ?? "Vacant · Ready for assignment"}
                   </p>
                   {selectedRoom.attendant && (
-                    <p className="mt-1 text-[11.5px] font-medium text-brand-700">
+                    <p className="mt-1 text-[11.5px] font-medium text-primary">
                       Housekeeping: {selectedRoom.attendant}
                     </p>
                   )}
@@ -580,7 +580,7 @@ export function FloorPlan() {
                 <button
                   type="button"
                   onClick={() => cycleRoomStatus(selectedRoom.number, selectedRoom.housekeeping)}
-                  className="w-full rounded-lg bg-brand-600 px-3 py-2 text-[12px] font-semibold text-white transition hover:bg-brand-700"
+                  className="w-full rounded-lg bg-primary px-3 py-2 text-[12px] font-semibold text-primary-foreground transition hover:opacity-90"
                 >
                   Cycle Housekeeping Status
                 </button>
@@ -600,7 +600,7 @@ export function FloorPlan() {
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="mt-4 rounded-xl bg-emerald-50 px-4 py-2.5 text-[13px] font-medium text-emerald-800"
+              className="mt-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 px-4 py-2.5 text-[13px] font-medium text-emerald-600 dark:text-emerald-400"
               role="status"
             >
               Floor plan workflow complete — Room 205 is created, VIP guest Meera Joshi is assigned, and housekeeping statuses are synced across DeskFloow.

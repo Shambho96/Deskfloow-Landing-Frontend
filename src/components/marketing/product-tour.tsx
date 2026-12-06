@@ -74,15 +74,15 @@ export function ProductTour() {
                 onClick={() => (setPlaying(false), setDone(i))}
                 className={cn(
                   "flex w-full gap-3 rounded-xl p-3 text-left transition",
-                  i === done ? "bg-white shadow-card ring-1 ring-brand-200" : "hover:bg-white/60",
+                  i === done ? "bg-card shadow-card ring-1 ring-primary/30" : "hover:bg-secondary/60",
                 )}
                 aria-current={i === done ? "step" : undefined}
               >
-                <span className={cn("grid size-6 shrink-0 place-items-center rounded-full text-[11px] font-semibold", i < done ? "bg-brand-600 text-white" : i === done ? "bg-gold-400 text-brand-950" : "bg-brand-100 text-brand-700")}>
+                <span className={cn("grid size-6 shrink-0 place-items-center rounded-full text-[11px] font-semibold", i < done ? "bg-primary text-primary-foreground" : i === done ? "bg-primary/20 text-primary ring-1 ring-primary/40" : "bg-secondary text-muted-foreground")}>
                   {i < done ? "✓" : i + 1}
                 </span>
                 <span>
-                  <span className="block text-[14px] font-medium text-ink">{s.title}</span>
+                  <span className="block text-[14px] font-medium text-foreground">{s.title}</span>
                   <span className="block text-[12.5px] text-muted-foreground">{s.text}</span>
                 </span>
               </button>
@@ -90,12 +90,12 @@ export function ProductTour() {
           ))}
         </ol>
         <div className="mt-4 flex flex-wrap gap-2">
-          <button onClick={() => setPlaying((p) => !p)} disabled={finished} className="flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-[13px] font-medium text-white hover:bg-brand-700 disabled:opacity-50">
+          <button onClick={() => setPlaying((p) => !p)} disabled={finished} className="flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-[13px] font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50">
             {playing && !finished ? <><Pause className="size-3.5" /> Pause</> : <><Play className="size-3.5" /> Play</>}
           </button>
-          <button aria-label="Previous step" onClick={() => (setPlaying(false), setDone((d) => Math.max(0, d - 1)))} className="rounded-full border border-line bg-white p-2 hover:bg-brand-50"><ChevronLeft className="size-4" /></button>
-          <button aria-label="Next step" onClick={() => (setPlaying(false), setClickKey((k) => k + 1), setDone((d) => Math.min(steps.length, d + 1)))} className="rounded-full border border-line bg-white p-2 hover:bg-brand-50"><ChevronRight className="size-4" /></button>
-          <button onClick={() => (setDone(0), setPlaying(true))} className="flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-2 text-[13px] hover:bg-brand-50"><RotateCcw className="size-3.5" /> Restart</button>
+          <button aria-label="Previous step" onClick={() => (setPlaying(false), setDone((d) => Math.max(0, d - 1)))} className="rounded-full border border-border bg-card text-foreground p-2 hover:bg-secondary"><ChevronLeft className="size-4" /></button>
+          <button aria-label="Next step" onClick={() => (setPlaying(false), setClickKey((k) => k + 1), setDone((d) => Math.min(steps.length, d + 1)))} className="rounded-full border border-border bg-card text-foreground p-2 hover:bg-secondary"><ChevronRight className="size-4" /></button>
+          <button onClick={() => (setDone(0), setPlaying(true))} className="flex items-center gap-1.5 rounded-full border border-border bg-card text-foreground px-3 py-2 text-[13px] hover:bg-secondary"><RotateCcw className="size-3.5" /> Restart</button>
         </div>
       </div>
 
@@ -116,7 +116,7 @@ export function ProductTour() {
                     key={n}
                     data-tour={n === "203" ? "room" : undefined}
                     onClick={() => n === "203" && act("room")}
-                    className={cn("rounded-lg border px-2 py-2 text-[12.5px] font-semibold transition", sel ? "border-brand-500 bg-brand-600 text-white" : "border-line bg-brand-50/50 text-ink hover:border-brand-300", isTarget("room") && n === "203" && "ring-2 ring-gold-400")}
+                    className={cn("rounded-lg border px-2 py-2 text-[12.5px] font-semibold transition", sel ? "border-primary bg-primary text-primary-foreground" : "border-border bg-secondary/70 text-foreground hover:border-primary/50", isTarget("room") && n === "203" && "ring-2 ring-primary")}
                   >
                     {n}
                   </button>
@@ -129,40 +129,40 @@ export function ProductTour() {
           <div className="min-h-[300px] space-y-3">
             <AnimatePresence>
               {done >= 1 && (
-                <motion.div key="room" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="rounded-xl border border-line p-3">
+                <motion.div key="room" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="rounded-xl border border-border p-3">
                   <div className="flex items-center justify-between">
-                    <p className="flex items-center gap-2 text-[13.5px] font-semibold"><BedDouble className="size-4 text-brand-500" /> Room 203 · Suite</p>
+                    <p className="flex items-center gap-2 text-[13.5px] font-semibold"><BedDouble className="size-4 text-primary" /> Room 203 · Suite</p>
                     <HkBadge status={done >= 5 ? "clean" : "cleaning"} />
                   </div>
-                  <button data-tour="open" onClick={() => act("open")} className={cn("mt-2 w-full rounded-lg bg-brand-50 px-3 py-2 text-left text-[12.5px] font-medium text-brand-800 hover:bg-brand-100", isTarget("open") && "ring-2 ring-gold-400")}>
+                  <button data-tour="open" onClick={() => act("open")} className={cn("mt-2 w-full rounded-lg bg-primary/10 px-3 py-2 text-left text-[12.5px] font-medium text-primary hover:bg-primary/15", isTarget("open") && "ring-2 ring-primary")}>
                     Open reservation RSV-1048 →
                   </button>
                 </motion.div>
               )}
               {done >= 2 && (
-                <motion.div key="res" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="rounded-xl border border-line p-3 text-[12.5px]">
-                  <p className="font-semibold text-ink">Meera Joshi · 12–14 Nov · Direct Website</p>
+                <motion.div key="res" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="rounded-xl border border-border p-3 text-[12.5px]">
+                  <p className="font-semibold text-foreground">Meera Joshi · 12–14 Nov · Direct Website</p>
                   <p className="text-muted-foreground">2 adults, 1 child · 50% paid · Anniversary</p>
-                  <button data-tour="profile" onClick={() => act("profile")} className={cn("mt-2 rounded-lg border border-line px-3 py-1.5 font-medium hover:bg-brand-50", isTarget("profile") && "ring-2 ring-gold-400")}>
+                  <button data-tour="profile" onClick={() => act("profile")} className={cn("mt-2 rounded-lg border border-border px-3 py-1.5 font-medium hover:bg-secondary", isTarget("profile") && "ring-2 ring-primary")}>
                     View guest profile
                   </button>
                   {done >= 3 && (
                     <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} className="mt-2 flex flex-wrap gap-1.5">
-                      <span className="chip bg-gradient-to-r from-brand-700 to-brand-500 text-white"><Crown className="size-3" /> Platinum · VIP</span>
-                      <span className="chip bg-emerald-100 text-emerald-800">Jain diet</span>
-                      <span className="chip bg-brand-100 text-brand-800">Welcome flowers</span>
+                      <span className="chip bg-primary text-primary-foreground"><Crown className="size-3" /> Platinum · VIP</span>
+                      <span className="chip bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Jain diet</span>
+                      <span className="chip bg-primary/10 text-primary">Welcome flowers</span>
                     </motion.div>
                   )}
                 </motion.div>
               )}
               {done >= 3 && (
-                <motion.div key="wa" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="rounded-xl border border-line bg-brand-50/50 p-3">
+                <motion.div key="wa" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="rounded-xl border border-border bg-secondary/50 p-3">
                   {done >= 4 ? (
-                    <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="rounded-lg border border-brand-200 bg-white px-3 py-2 text-[12.5px] text-ink">
-                      <span className="font-semibold text-brand-700">Campaign Dispatched:</span> Booking RSV-1048 confirmed for Meera (Suite 203 · 12 Nov) <CheckCheck className="inline size-3.5 text-emerald-600" />
+                    <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="rounded-lg border border-primary/30 bg-card px-3 py-2 text-[12.5px] text-foreground">
+                      <span className="font-semibold text-primary">Campaign Dispatched:</span> Booking RSV-1048 confirmed for Meera (Suite 203 · 12 Nov) <CheckCheck className="inline size-3.5 text-emerald-500" />
                     </motion.div>
                   ) : (
-                    <button data-tour="send" onClick={() => act("send")} className={cn("w-full rounded-lg bg-brand-600 px-3 py-2 text-[12.5px] font-medium text-white hover:bg-brand-700", isTarget("send") && "ring-2 ring-gold-400")}>
+                    <button data-tour="send" onClick={() => act("send")} className={cn("w-full rounded-lg bg-primary px-3 py-2 text-[12.5px] font-medium text-primary-foreground hover:opacity-90", isTarget("send") && "ring-2 ring-primary/60")}>
                       Dispatch confirmation campaign
                     </button>
                   )}
@@ -173,18 +173,18 @@ export function ProductTour() {
           </div>
 
           {/* Housekeeping */}
-          <div className="rounded-xl border border-line p-3">
+          <div className="rounded-xl border border-border p-3">
             <p className="text-[11.5px] font-medium text-muted-foreground">Housekeeping</p>
-            <p className="mt-2 text-[13px] font-semibold">Room 203</p>
+            <p className="mt-2 text-[13px] font-semibold text-foreground">Room 203</p>
             <div className="mt-2"><HkBadge status={done >= 5 ? "clean" : "cleaning"} /></div>
-            <button data-tour="ready" onClick={() => act("ready")} disabled={done < 4 || done >= 5} className={cn("mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-brand-600 px-3 py-2 text-[12.5px] font-medium text-white hover:bg-brand-700 disabled:opacity-40", isTarget("ready") && "ring-2 ring-gold-400")}>
+            <button data-tour="ready" onClick={() => act("ready")} disabled={done < 4 || done >= 5} className={cn("mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-[12.5px] font-medium text-primary-foreground hover:opacity-90 disabled:opacity-40", isTarget("ready") && "ring-2 ring-primary/60")}>
               <Sparkles className="size-3.5" /> {done >= 5 ? "Room ready" : "Mark ready"}
             </button>
           </div>
         </div>
 
         {finished && (
-          <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-4 rounded-xl bg-emerald-50 px-4 py-2.5 text-[13px] font-medium text-emerald-800" role="status">
+          <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 px-4 py-2.5 text-[13px] font-medium text-emerald-600 dark:text-emerald-400" role="status">
             Tour complete — the guest is confirmed and Room 203 is ready for arrival.
           </motion.p>
         )}

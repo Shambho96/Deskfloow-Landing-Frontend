@@ -3,17 +3,17 @@ import type { HousekeepingStatus, ReservationStatus } from "@/types";
 import { cn } from "@/lib/utils";
 
 export const hkMeta: Record<HousekeepingStatus, { label: string; cls: string; dot: string; Icon: typeof CheckCircle2 }> = {
-  clean: { label: "Clean", cls: "bg-emerald-50 text-emerald-700 ring-emerald-200", dot: "bg-emerald-500", Icon: CheckCircle2 },
-  cleaning: { label: "Cleaning", cls: "bg-sky-50 text-sky-700 ring-sky-200", dot: "bg-sky-500", Icon: Sparkles },
-  dirty: { label: "Dirty", cls: "bg-amber-50 text-amber-800 ring-amber-200", dot: "bg-amber-500", Icon: CircleDashed },
-  "out-of-order": { label: "Out of order", cls: "bg-rose-50 text-rose-700 ring-rose-200", dot: "bg-rose-500", Icon: Ban },
+  clean: { label: "Clean", cls: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 ring-emerald-500/25", dot: "bg-emerald-500", Icon: CheckCircle2 },
+  cleaning: { label: "Cleaning", cls: "bg-sky-500/10 text-sky-600 dark:text-sky-400 ring-sky-500/25", dot: "bg-sky-500", Icon: Sparkles },
+  dirty: { label: "Dirty", cls: "bg-amber-500/10 text-amber-600 dark:text-amber-400 ring-amber-500/25", dot: "bg-amber-500", Icon: CircleDashed },
+  "out-of-order": { label: "Out of order", cls: "bg-rose-500/10 text-rose-600 dark:text-rose-400 ring-rose-500/25", dot: "bg-rose-500", Icon: Ban },
 };
 
 export const resMeta: Record<ReservationStatus, { label: string; cls: string; block: string; Icon: typeof CheckCircle2 }> = {
-  confirmed: { label: "Confirmed", cls: "bg-brand-50 text-brand-700 ring-brand-200", block: "bg-brand-500 text-white", Icon: CalendarCheck },
-  "checked-in": { label: "Checked in", cls: "bg-emerald-50 text-emerald-700 ring-emerald-200", block: "bg-emerald-600 text-white", Icon: LogIn },
-  "checked-out": { label: "Checked out", cls: "bg-slate-100 text-slate-600 ring-slate-200", block: "bg-slate-300 text-slate-700", Icon: LogOut },
-  cancelled: { label: "Cancelled", cls: "bg-rose-50 text-rose-700 ring-rose-200", block: "bg-rose-200 text-rose-800", Icon: CircleSlash },
+  confirmed: { label: "Confirmed", cls: "bg-primary/10 text-primary ring-primary/25", block: "bg-primary text-primary-foreground", Icon: CalendarCheck },
+  "checked-in": { label: "Checked in", cls: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 ring-emerald-500/25", block: "bg-emerald-600 text-white", Icon: LogIn },
+  "checked-out": { label: "Checked out", cls: "bg-secondary text-muted-foreground ring-border", block: "bg-secondary text-secondary-foreground", Icon: LogOut },
+  cancelled: { label: "Cancelled", cls: "bg-rose-500/10 text-rose-600 dark:text-rose-400 ring-rose-500/25", block: "bg-rose-500/20 text-rose-600 dark:text-rose-300", Icon: CircleSlash },
 };
 
 /** Status badge: always text + icon, never colour alone. */
