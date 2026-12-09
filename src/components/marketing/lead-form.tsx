@@ -82,7 +82,7 @@ export function LeadForm({ mode = "demo", defaultPlan }: { mode?: "demo" | "cont
 
   if (done) {
     return (
-      <div className="overflow-hidden rounded-[28px] border border-brand-200/90 bg-gradient-to-b from-white via-brand-50/30 to-gold-100/20 p-6 sm:p-8 shadow-lift">
+      <div className="overflow-hidden rounded-[28px] border border-border bg-card text-card-foreground p-6 sm:p-8 shadow-lift">
         <SuccessCelebration
           title={
             mode === "demo"
@@ -121,11 +121,11 @@ export function LeadForm({ mode = "demo", defaultPlan }: { mode?: "demo" | "cont
         await submitLead(v, mode);
         setDone(v);
       })}
-      className="overflow-hidden rounded-[28px] border border-brand-200/90 bg-gradient-to-b from-white via-white to-brand-50/45 shadow-lift"
+      className="overflow-hidden rounded-[28px] border border-border bg-card text-card-foreground shadow-lift"
       aria-label={mode === "demo" ? "Book a demo" : "Contact sales"}
     >
       {/* Top Theme-Graded Banner */}
-      <div className="border-b border-brand-200/60 bg-gradient-to-r from-brand-950 via-brand-800 to-brand-700 px-6 py-5 text-white sm:px-8">
+      <div className="border-b border-border bg-gradient-to-r from-[#09090B] via-[#1b1448] to-[#4f38ff] px-6 py-5 text-white sm:px-8">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-300/40 bg-gold-400/20 px-3 py-1 text-[11.5px] font-semibold text-gold-200">
             <Sparkles className="size-3.5 text-gold-300" />
@@ -156,7 +156,7 @@ export function LeadForm({ mode = "demo", defaultPlan }: { mode?: "demo" | "cont
                 <input
                   id="lf-name"
                   placeholder="e.g. Rajesh Rathore"
-                  className="field border-brand-200/90 bg-white focus:border-brand-600"
+                  className="field"
                   autoComplete="name"
                   aria-invalid={!!errors.name}
                   {...register("name")}
@@ -167,7 +167,7 @@ export function LeadForm({ mode = "demo", defaultPlan }: { mode?: "demo" | "cont
                   id="lf-email"
                   type="email"
                   placeholder="you@example.com"
-                  className="field border-brand-200/90 bg-white focus:border-brand-600"
+                  className="field"
                   autoComplete="email"
                   aria-invalid={!!errors.email}
                   {...register("email")}
@@ -178,7 +178,7 @@ export function LeadForm({ mode = "demo", defaultPlan }: { mode?: "demo" | "cont
               <input
                 id="lf-phone"
                 type="tel"
-                className="field border-brand-200/90 bg-white focus:border-brand-600"
+                className="field"
                 autoComplete="tel"
                 placeholder="+91 98765 43210"
                 aria-invalid={!!errors.phone}
@@ -193,7 +193,7 @@ export function LeadForm({ mode = "demo", defaultPlan }: { mode?: "demo" | "cont
               <input
                 id="lf-name"
                 placeholder="e.g. Rajesh Rathore"
-                className="field border-brand-200/90 bg-white focus:border-brand-600"
+                className="field"
                 autoComplete="name"
                 aria-invalid={!!errors.name}
                 {...register("name")}
@@ -204,7 +204,7 @@ export function LeadForm({ mode = "demo", defaultPlan }: { mode?: "demo" | "cont
                 id="lf-email"
                 type="email"
                 placeholder="you@yourhotel.com"
-                className="field border-brand-200/90 bg-white focus:border-brand-600"
+                className="field"
                 autoComplete="email"
                 aria-invalid={!!errors.email}
                 {...register("email")}
@@ -214,7 +214,7 @@ export function LeadForm({ mode = "demo", defaultPlan }: { mode?: "demo" | "cont
               <input
                 id="lf-phone"
                 type="tel"
-                className="field border-brand-200/90 bg-white focus:border-brand-600"
+                className="field"
                 autoComplete="tel"
                 placeholder="+91 98765 43210"
                 aria-invalid={!!errors.phone}
@@ -225,7 +225,7 @@ export function LeadForm({ mode = "demo", defaultPlan }: { mode?: "demo" | "cont
               <input
                 id="lf-prop"
                 placeholder="e.g. Grand Palace Heritage Hotel"
-                className="field border-brand-200/90 bg-white focus:border-brand-600"
+                className="field"
                 autoComplete="organization"
                 aria-invalid={!!errors.property}
                 {...register("property")}
@@ -234,7 +234,7 @@ export function LeadForm({ mode = "demo", defaultPlan }: { mode?: "demo" | "cont
             <F label="Property type" error={errors.propertyType?.message} id="lf-type">
               <select
                 id="lf-type"
-                className="field border-brand-200/90 bg-white focus:border-brand-600"
+                className="field"
                 defaultValue=""
                 aria-invalid={!!errors.propertyType}
                 {...register("propertyType")}
@@ -255,7 +255,7 @@ export function LeadForm({ mode = "demo", defaultPlan }: { mode?: "demo" | "cont
                   min={1}
                   placeholder="25"
                   inputMode="numeric"
-                  className="field border-brand-200/90 bg-white focus:border-brand-600"
+                  className="field"
                   aria-invalid={!!errors.rooms}
                   {...register("rooms")}
                 />
@@ -266,7 +266,7 @@ export function LeadForm({ mode = "demo", defaultPlan }: { mode?: "demo" | "cont
                   type="number"
                   min={1}
                   inputMode="numeric"
-                  className="field border-brand-200/90 bg-white focus:border-brand-600"
+                  className="field"
                   aria-invalid={!!errors.properties}
                   {...register("properties")}
                 />
@@ -281,7 +281,7 @@ export function LeadForm({ mode = "demo", defaultPlan }: { mode?: "demo" | "cont
             {contactMethods.map((c) => (
               <label
                 key={c}
-                className="flex cursor-pointer items-center gap-2 rounded-full border border-brand-200 bg-white px-4 py-2 text-[13.5px] font-medium text-ink transition hover:border-brand-400 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-600 has-[:checked]:text-white has-[:checked]:shadow-xs"
+                className="flex cursor-pointer items-center gap-2 rounded-full border border-border bg-secondary px-4 py-2 text-[13.5px] font-medium text-foreground transition hover:border-primary/50 has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-primary-foreground has-[:checked]:shadow-xs"
               >
                 <input type="radio" value={c} className="sr-only" {...register("contactMethod")} />
                 {c}
@@ -307,14 +307,14 @@ export function LeadForm({ mode = "demo", defaultPlan }: { mode?: "demo" | "cont
                 ? "e.g. Front desk tape chart, 2-way OTA sync, automated WhatsApp booking & check-in alerts, GST billing…"
                 : "Write your message or question here…"
             }
-            className="field resize-none border-brand-200/90 bg-white focus:border-brand-600"
+            className="field resize-none"
             {...register("message")}
           />
         </F>
 
-        <div className="flex flex-col-reverse items-start justify-between gap-4 border-t border-brand-100 pt-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col-reverse items-start justify-between gap-4 border-t border-border pt-4 sm:flex-row sm:items-center">
           <p className="flex items-center gap-2 text-[12.5px] font-medium text-muted-foreground">
-            <ShieldCheck className="size-4 shrink-0 text-brand-600" />
+            <ShieldCheck className="size-4 shrink-0 text-primary" />
             Direct dispatch to our hospitality specialists · Response within 1 business day.
           </p>
           <Button type="submit" size="lg" disabled={isSubmitting} className="w-full sm:w-auto">

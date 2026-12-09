@@ -52,10 +52,10 @@ export default function PricingPage() {
       </section>
       <section className="container-x pb-24">
         <SectionHeading align="center" title="Frequently asked questions" />
-        <div className="mx-auto mt-10 max-w-3xl divide-y divide-line rounded-3xl border border-line bg-white">
+        <div className="mx-auto mt-10 max-w-3xl divide-y divide-border rounded-3xl border border-border bg-card text-card-foreground">
           {faqs.map(([q, a]) => (
             <details key={q} className="group px-6 py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-medium">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-medium text-foreground">
                 {q}
                 <ChevronDown className="size-4 shrink-0 text-muted-foreground transition group-open:rotate-180" />
               </summary>

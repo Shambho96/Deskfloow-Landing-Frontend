@@ -21,11 +21,11 @@ export default function LoginPage() {
           <Logo height={42} />
         </Link>
         
-        <div className="card mt-8 p-8 shadow-2xl border border-brand-200/80">
-          <span className="grid size-12 place-items-center rounded-2xl bg-brand-100 text-brand-700">
+        <div className="card mt-8 p-8 shadow-2xl border border-border">
+          <span className="grid size-12 place-items-center rounded-2xl bg-primary/10 text-primary">
             <KeyRound className="size-6" aria-hidden />
           </span>
-          <h1 className="mt-5 text-[26px] font-bold tracking-tight text-ink">Staff Portal Login</h1>
+          <h1 className="mt-5 text-[26px] font-bold tracking-tight text-foreground">Staff Portal Login</h1>
           <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted-foreground">
             Enter your property credentials to access your front desk, tape chart, and housekeeping console.
           </p>

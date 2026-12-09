@@ -53,7 +53,7 @@ const expect = [
 
 export default function BookDemoPage() {
   return (
-    <div className="bg-gradient-to-b from-brand-50/50 via-white to-brand-50/35">
+    <div className="bg-background">
       <PageHero
         crumbs={[{ label: "Book a demo" }]}
         eyebrow="Personalized Walkthrough"
@@ -64,7 +64,7 @@ export default function BookDemoPage() {
       <section className="container-x grid items-start gap-8 pb-24 lg:grid-cols-[1fr_1.28fr] lg:gap-10">
         {/* Left Column: Visual Hero Card + What You Will Experience */}
         <div className="space-y-6">
-          <div className="overflow-hidden rounded-[28px] border border-brand-200/80 bg-gradient-to-br from-brand-100/70 via-white to-gold-100/40 p-2.5 shadow-lift">
+          <div className="overflow-hidden rounded-[28px] border border-border bg-card p-2.5 shadow-lift">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[22px]">
               <Image
                 src="/images/frontdesk-tablet-reception.jpg"
@@ -100,17 +100,17 @@ export default function BookDemoPage() {
             </div>
           </div>
 
-          <div className="rounded-[26px] border border-brand-200/80 bg-gradient-to-b from-white via-white to-brand-50/45 p-5 shadow-card sm:p-6">
+          <div className="rounded-[26px] border border-border bg-card text-card-foreground p-5 shadow-card sm:p-6">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-100/90 px-3 py-1 text-[11px] font-semibold text-brand-700">
-                <Layers className="size-3.5 text-brand-600" /> Full Platform Walkthrough
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold text-primary">
+                <Layers className="size-3.5 text-primary" /> Full Platform Walkthrough
               </span>
               <span className="flex items-center gap-1 text-[11.5px] font-medium text-muted-foreground">
-                <Clock className="size-3.5 text-brand-600" /> Live Screen Share
+                <Clock className="size-3.5 text-primary" /> Live Screen Share
               </span>
             </div>
 
-            <h2 className="mt-3 text-[19px] font-bold tracking-tight text-ink">
+            <h2 className="mt-3 text-[19px] font-bold tracking-tight text-foreground">
               What you will experience in your demo
             </h2>
 
@@ -118,13 +118,13 @@ export default function BookDemoPage() {
               {expect.map((item) => (
                 <li
                   key={item.title}
-                  className="flex items-start gap-3 rounded-xl border border-brand-100/90 bg-white/90 p-3 shadow-2xs"
+                  className="flex items-start gap-3 rounded-xl border border-border bg-secondary/50 p-3 shadow-2xs"
                 >
-                  <span className="mt-0.5 grid size-5.5 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-2xs">
+                  <span className="mt-0.5 grid size-5.5 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground shadow-2xs">
                     <Check className="size-3.5" aria-hidden />
                   </span>
                   <div>
-                    <p className="text-[13.5px] font-bold text-ink">{item.title}</p>
+                    <p className="text-[13.5px] font-bold text-foreground">{item.title}</p>
                     <p className="mt-0.5 text-[12.5px] leading-relaxed text-muted-foreground">
                       {item.text}
                     </p>

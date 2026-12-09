@@ -26,10 +26,10 @@ function Card({ className, icon: Icon, title, text, children }: { className?: st
       className={cn("group card relative flex flex-col overflow-hidden p-6 transition-shadow duration-300 hover:shadow-lift", className)}
     >
       <div className="flex items-center gap-3">
-        <span className="grid size-9 place-items-center rounded-xl bg-brand-100 text-brand-700 transition group-hover:bg-brand-600 group-hover:text-white">
+        <span className="grid size-9 place-items-center rounded-xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
           <Icon className="size-4.5" />
         </span>
-        <h3 className="text-[17px] font-semibold tracking-tight text-ink">{title}</h3>
+        <h3 className="text-[17px] font-semibold tracking-tight text-foreground">{title}</h3>
       </div>
       <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{text}</p>
       {children && <div className="mt-5 flex-1">{children}</div>}
@@ -50,16 +50,16 @@ function FrontDeskMini() {
       {rows.map((r) => {
         const ok = done.includes(r.id);
         return (
-          <li key={r.id} className="flex items-center justify-between rounded-xl border border-line bg-brand-50/40 px-3 py-2.5">
+          <li key={r.id} className="flex items-center justify-between rounded-xl border border-border bg-secondary/50 px-3 py-2.5">
             <span>
-              <span className="block text-[13.5px] font-medium text-ink">{r.name}</span>
+              <span className="block text-[13.5px] font-medium text-foreground">{r.name}</span>
               <span className="block text-[12px] text-muted-foreground">Room {r.room}</span>
             </span>
             <button
               onClick={() => setDone((d) => (ok ? d.filter((x) => x !== r.id) : [...d, r.id]))}
               className={cn(
                 "flex items-center gap-1 rounded-full px-3 py-1.5 text-[12px] font-medium transition",
-                ok ? "bg-emerald-100 text-emerald-700" : "bg-brand-600 text-white hover:bg-brand-700",
+                ok ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" : "bg-primary text-primary-foreground hover:opacity-90",
               )}
               aria-pressed={ok}
             >
@@ -87,8 +87,8 @@ function TapeMini() {
       <div className="mb-2 flex items-center justify-between text-[12px] text-muted-foreground">
         <span>{offset === 0 ? "This week" : `+${offset} days`}</span>
         <span className="flex gap-1">
-          <button aria-label="Previous days" onClick={() => setOffset((o) => Math.max(0, o - 1))} className="rounded-md border border-line p-1 hover:bg-brand-50"><ChevronLeft className="size-3.5" /></button>
-          <button aria-label="Next days" onClick={() => setOffset((o) => Math.min(3, o + 1))} className="rounded-md border border-line p-1 hover:bg-brand-50"><ChevronRight className="size-3.5" /></button>
+          <button aria-label="Previous days" onClick={() => setOffset((o) => Math.max(0, o - 1))} className="rounded-md border border-border p-1 hover:bg-secondary"><ChevronLeft className="size-3.5" /></button>
+          <button aria-label="Next days" onClick={() => setOffset((o) => Math.min(3, o + 1))} className="rounded-md border border-border p-1 hover:bg-secondary"><ChevronRight className="size-3.5" /></button>
         </span>
       </div>
       <div className="relative grid grid-rows-4 gap-1.5 overflow-hidden rounded-xl border border-line bg-[repeating-linear-gradient(90deg,transparent_0_calc(100%/7-1px),var(--color-line)_calc(100%/7-1px)_calc(100%/7))] p-1.5">
@@ -148,18 +148,18 @@ function WhatsMini() {
   return (
     <div className="space-y-2.5">
       <div className="flex items-center justify-between text-[11.5px]">
-        <span className="chip bg-brand-100 text-brand-800 font-semibold">Template: BOOKING_CONFIRM</span>
-        <span className="font-semibold text-emerald-700">{sent ? "Dispatched · 200 OK" : "Dispatching…"}</span>
+        <span className="chip bg-primary/10 text-primary font-semibold">Template: BOOKING_CONFIRM</span>
+        <span className="font-semibold text-emerald-600 dark:text-emerald-400">{sent ? "Dispatched · 200 OK" : "Dispatching…"}</span>
       </div>
       <motion.div
         key={String(sent)}
         initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-xl border border-line bg-brand-50/40 p-3 text-[12px]"
+        className="rounded-xl border border-border bg-secondary/50 p-3 text-[12px]"
       >
-        <div className="flex items-center justify-between font-semibold text-ink">
+        <div className="flex items-center justify-between font-semibold text-foreground">
           <span>Meera Joshi · Suite 203</span>
-          <span className="font-mono text-[11px] text-brand-700">RSV-1048</span>
+          <span className="font-mono text-[11px] text-primary">RSV-1048</span>
         </div>
         <p className="mt-1 text-[11.5px] text-muted-foreground">
           Check-in 12 Nov · Auto-triggered via confirmation campaign API
@@ -171,7 +171,7 @@ function WhatsMini() {
           setSent(false);
           setTimeout(() => setSent(true), 600);
         }}
-        className="w-full rounded-lg bg-brand-600 px-3 py-1.5 text-[12px] font-medium text-white transition hover:bg-brand-700"
+        className="w-full rounded-lg bg-primary px-3 py-1.5 text-[12px] font-medium text-primary-foreground transition hover:opacity-90"
       >
         Simulate Campaign Dispatch
       </button>
@@ -189,10 +189,10 @@ function HkMini() {
         <button
           key={n}
           onClick={() => setRooms((r) => ({ ...r, [n]: order[(order.indexOf(s) + 1) % order.length] }))}
-          className="flex flex-col items-start gap-1.5 rounded-xl border border-line p-2.5 text-left transition hover:border-brand-300"
+          className="flex flex-col items-start gap-1.5 rounded-xl border border-border p-2.5 text-left transition hover:border-primary/50"
           aria-label={`Room ${n}: ${s}. Click to advance status`}
         >
-          <span className="text-[14px] font-semibold text-ink">{n}</span>
+          <span className="text-[14px] font-semibold text-foreground">{n}</span>
           <HkBadge status={s} />
         </button>
       ))}
@@ -205,17 +205,17 @@ function BookingMini() {
   const [nights, setNights] = useState(2);
   const rate = 6900;
   return (
-    <div className="rounded-xl border border-line p-3">
+    <div className="rounded-xl border border-border p-3">
       <div className="flex items-center justify-between text-[13px]">
         <span className="text-muted-foreground">Premium room · {inr(rate)}/night</span>
       </div>
       <div className="mt-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <button aria-label="Fewer nights" onClick={() => setNights((n) => Math.max(1, n - 1))} className="grid size-7 place-items-center rounded-full border border-line hover:bg-brand-50"><Minus className="size-3" /></button>
+          <button aria-label="Fewer nights" onClick={() => setNights((n) => Math.max(1, n - 1))} className="grid size-7 place-items-center rounded-full border border-border hover:bg-secondary"><Minus className="size-3" /></button>
           <span className="w-16 text-center text-[13px] font-medium">{nights} night{nights > 1 && "s"}</span>
-          <button aria-label="More nights" onClick={() => setNights((n) => Math.min(14, n + 1))} className="grid size-7 place-items-center rounded-full border border-line hover:bg-brand-50"><Plus className="size-3" /></button>
+          <button aria-label="More nights" onClick={() => setNights((n) => Math.min(14, n + 1))} className="grid size-7 place-items-center rounded-full border border-border hover:bg-secondary"><Plus className="size-3" /></button>
         </div>
-        <motion.span key={nights} initial={{ y: -6, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="text-[18px] font-semibold text-ink">
+        <motion.span key={nights} initial={{ y: -6, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="text-[18px] font-semibold text-foreground">
           {inr(rate * nights)}
         </motion.span>
       </div>
@@ -229,7 +229,7 @@ export function FeatureBento() {
       <div className="container-x">
         <SectionHeading
           eyebrow="The platform"
-          title={<>Everything your hotel runs on, <span className="text-brand-600">connected.</span></>}
+          title={<>Everything your hotel runs on, <span className="text-primary">connected.</span></>}
           lead="Eight modules that share one reservation record, one guest profile and one room status — so a change in one place is reflected everywhere."
         />
         <motion.div
@@ -264,13 +264,13 @@ export function FeatureBento() {
             <HkMini />
           </Card>
           <Card className="md:col-span-2" icon={UsersRound} title="Guest CRM" text="Preferences, stay history and loyalty tier at a glance.">
-            <div className="flex items-center gap-3 rounded-xl border border-line p-3">
-              <span className="grid size-10 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-[13px] font-semibold text-white">AI</span>
+            <div className="flex items-center gap-3 rounded-xl border border-border p-3">
+              <span className="grid size-10 place-items-center rounded-full bg-primary text-[13px] font-semibold text-primary-foreground">AI</span>
               <div className="flex-1">
-                <p className="text-[13.5px] font-medium text-ink">Ananya Iyer</p>
+                <p className="text-[13.5px] font-medium text-foreground">Ananya Iyer</p>
                 <p className="text-[12px] text-muted-foreground">9 stays · Gluten-free · Lake view</p>
               </div>
-              <span className="chip bg-gold-100 text-gold-600"><Crown className="size-3" /> Platinum</span>
+              <span className="chip bg-primary/10 text-primary"><Crown className="size-3" /> Platinum</span>
             </div>
           </Card>
           <Card className="md:col-span-3" icon={Globe2} title="Direct Booking Engine" text="A mobile-first booking page with transparent totals and instant confirmation previews.">

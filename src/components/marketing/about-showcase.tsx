@@ -162,17 +162,17 @@ export function AboutShowcase() {
                   whileHover={{ y: -4, scale: 1.02 }}
                   transition={{ type: "spring", stiffness: 300, damping: 22 }}
                   className={cn(
-                    "group relative overflow-hidden rounded-2xl border border-brand-200/80 bg-gradient-to-br from-white via-brand-50/50 to-gold-100/30 p-4 shadow-sm",
+                    "group relative overflow-hidden rounded-2xl border border-border bg-card text-card-foreground p-4 shadow-sm",
                     i === 2 && "col-span-2 sm:col-span-1",
                   )}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="grid size-8 place-items-center rounded-xl bg-brand-600 text-white shadow-2xs transition-transform duration-300 group-hover:scale-110">
+                    <span className="grid size-8 place-items-center rounded-xl bg-primary text-primary-foreground shadow-2xs transition-transform duration-300 group-hover:scale-110">
                       <stat.icon className="size-4" />
                     </span>
-                    <span className="size-2 rounded-full bg-gold-400" />
+                    <span className="size-2 rounded-full bg-primary" />
                   </div>
-                  <p className="mt-3 text-[24px] leading-none font-extrabold tracking-tight text-ink">
+                  <p className="mt-3 text-[24px] leading-none font-extrabold tracking-tight text-foreground">
                     <CountUp value={stat.val} />
                     {stat.suffix}
                   </p>
@@ -245,7 +245,7 @@ export function AboutShowcase() {
       </section>
 
       {/* Interactive Animated Platform Capabilities Grid */}
-      <section className="border-t border-line bg-gradient-to-b from-white via-brand-50/40 to-white py-20 sm:py-28">
+      <section className="border-t border-border bg-background py-20 sm:py-28">
         <div className="container-x">
           <SectionHeading
             align="center"
@@ -274,38 +274,38 @@ export function AboutShowcase() {
                   className={cn(
                     "group relative cursor-pointer overflow-hidden rounded-3xl border p-6 transition-all duration-300",
                     isSelected
-                      ? "border-brand-400 bg-gradient-to-br from-brand-50/90 via-white to-gold-100/35 shadow-lift ring-2 ring-brand-500/20"
-                      : "border-brand-200/75 bg-white shadow-sm hover:border-brand-300 hover:shadow-md",
+                      ? "border-primary/50 bg-card shadow-lift ring-2 ring-primary/20"
+                      : "border-border bg-card shadow-sm hover:border-primary/40 hover:shadow-md",
                   )}
                 >
-                  <div className="pointer-events-none absolute -top-12 -right-12 size-28 rounded-full bg-brand-400/15 blur-2xl transition-opacity duration-300 group-hover:opacity-100 opacity-40" />
+                  <div className="pointer-events-none absolute -top-12 -right-12 size-28 rounded-full bg-primary/15 blur-2xl transition-opacity duration-300 group-hover:opacity-100 opacity-40" />
 
                   <div className="flex items-center justify-between gap-3">
                     <span
                       className={cn(
                         "grid size-11 shrink-0 place-items-center rounded-2xl transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3",
                         isSelected
-                          ? "bg-brand-600 text-white shadow-md"
-                          : "bg-brand-100 text-brand-700 group-hover:bg-brand-600 group-hover:text-white",
+                          ? "bg-primary text-primary-foreground shadow-md"
+                          : "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground",
                       )}
                     >
                       <CapIcon className="size-5" aria-hidden />
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-300/70 bg-gold-100/80 px-3 py-1 text-[11px] font-semibold text-brand-950">
-                      <CheckCircle2 className="size-3 text-emerald-600" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[11px] font-semibold text-primary">
+                      <CheckCircle2 className="size-3 text-emerald-500" />
                       {cap.stat}
                     </span>
                   </div>
 
-                  <h3 className="mt-5 text-[18px] font-bold tracking-tight text-ink group-hover:text-brand-700">
+                  <h3 className="mt-5 text-[18px] font-bold tracking-tight text-foreground group-hover:text-primary">
                     {cap.label}
                   </h3>
                   <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{cap.desc}</p>
 
                   {/* Animated bottom progress bar */}
-                  <div className="mt-5 h-1 w-full overflow-hidden rounded-full bg-brand-100">
+                  <div className="mt-5 h-1 w-full overflow-hidden rounded-full bg-secondary">
                     <motion.div
-                      className="h-full rounded-full bg-gradient-to-r from-brand-600 via-brand-500 to-gold-400"
+                      className="h-full rounded-full bg-gradient-to-r from-primary to-accent"
                       initial={false}
                       animate={{ width: isSelected ? "100%" : "35%" }}
                       transition={{ duration: 0.4, ease: "easeOut" }}

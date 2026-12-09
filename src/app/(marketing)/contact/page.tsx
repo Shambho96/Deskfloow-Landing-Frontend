@@ -65,7 +65,7 @@ const highlights = [
 
 export default function ContactPage() {
   return (
-    <div className="bg-gradient-to-b from-brand-50/50 via-white to-brand-50/35">
+    <div className="bg-background">
       <PageHero
         crumbs={[{ label: "Contact" }]}
         eyebrow="Contact DeskFloow"
@@ -78,17 +78,17 @@ export default function ContactPage() {
           {info.map(({ Icon, badge, title, body }) => (
             <div
               key={title}
-              className="group rounded-2xl border border-brand-200/80 bg-gradient-to-br from-white via-white to-brand-50/60 p-5 shadow-card transition duration-300 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-lift"
+              className="group rounded-2xl border border-border bg-card text-card-foreground p-5 shadow-card transition duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lift"
             >
               <div className="flex items-start gap-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-700 to-brand-500 text-white shadow-sm">
+                <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary text-primary-foreground shadow-sm">
                   <Icon className="size-5" aria-hidden />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <span className="inline-block rounded-full bg-brand-100/90 px-2.5 py-0.5 text-[11px] font-semibold text-brand-700">
+                  <span className="inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary">
                     {badge}
                   </span>
-                  <h2 className="mt-1 text-[16px] font-bold tracking-tight text-ink">
+                  <h2 className="mt-1 text-[16px] font-bold tracking-tight text-foreground">
                     {title}
                   </h2>
                   <p className="mt-1 text-[13.5px] leading-relaxed text-muted-foreground">
